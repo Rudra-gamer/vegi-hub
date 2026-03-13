@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>Admin Dashboard | Vegi Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--white);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .user-img-sm {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom scrolled" style="background: var(--dark);">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand nav-brand text-white" href="index.html">
+                <i class="fa-solid fa-leaf text-primary"></i> Vegi<span>Hub</span>
+                <sup class="text-white small fw-normal ms-1 px-2 rounded-pill bg-danger"
+                    style="font-size: 0.6rem;">ADMIN</sup>
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <a href="#" class="text-white text-decoration-none" onclick="VegiHub.logout()"><i
+                        class="fa-solid fa-sign-out me-1"></i>Logout</a>
+                <button id="sidebarToggler" class="navbar-toggler border-0 shadow-none d-lg-none" type="button">
+                    <i class="fa-solid fa-bars fs-3 text-white"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar" style="background: var(--gray-800); border-right: none;">
+            <div class="text-center mb-4 pt-3">
+                <img id="adminAvatar" src="https://ui-avatars.com/api/?name=Admin&background=fff&color=1e293b"
+                    alt="Admin" class="profile-img mb-3">
+                <h5 class="fw-bold m-0 text-white" id="adminName">System Admin</h5>
+                <p class="small text-secondary mb-0">Superuser</p>
+            </div>
+            <div class="d-flex flex-column gap-1">
+                <a href="#" class="sidebar-link active text-white" style="background: rgba(255,255,255,0.1);"
+                    onclick="loadSection('overview', this)">
+                    <i class="fa-solid fa-chart-pie w-20px text-center"></i> Overview
+                </a>
+                <a href="#" class="sidebar-link text-gray-200" onclick="loadSection('users', this)">
+                    <i class="fa-solid fa-users w-20px text-center"></i> Users
+                </a>
+                <a href="#" class="sidebar-link text-gray-200" onclick="loadSection('messages', this)">
+                    <i class="fa-solid fa-envelope w-20px text-center"></i> Messages
+                </a>
+                <a href="#" class="sidebar-link text-gray-200" onclick="loadSection('profile', this)">
+                    <i class="fa-solid fa-user-pen w-20px text-center"></i> Edit Profile
+                </a>
+                <a href="login.html" class="sidebar-link text-danger mt-4" onclick="VegiHub.logout()">
+                    <i class="fa-solid fa-arrow-right-from-bracket w-20px text-center"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <main class="dashboard-content fade-in" id="dashboardMain">
+            <div class="text-center py-5"><i class="fa-solid fa-spinner fa-spin fs-1 text-primary"></i></div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await VegiHub.checkSession();
+            if (!VegiHub.currentUser || VegiHub.currentUser.role !== 'admin') {
+                window.location.replace('login.html');
+                return;
+            }
+            document.getElementById('adminName').textContent = VegiHub.currentUser.first_name + ' ' + VegiHub.currentUser.last_name;
+            document.getElementById('adminAvatar').src = VegiHub.currentUser.profile_photo_url || ('https://ui-avatars.com/api/?name=' + encodeURIComponent(VegiHub.currentUser.first_name) + '&background=fff&color=1e293b');
+            loadSection('overview', document.querySelector('.sidebar-link.active'));
+        });
+
+        async function loadSection(section, linkEl = null) {
+            // Update sidebar active
+            document.querySelectorAll('.sidebar-link').forEach(l => { l.classList.remove('active'); l.style.background = ''; });
+            if (linkEl) {
+                linkEl.classList.add('active');
+                linkEl.style.background = 'rgba(255,255,255,0.1)';
+            }
+
+            const main = document.getElementById('dashboardMain');
+
+            if (section === 'overview') {
+                const data = await VegiHub.api('api/admin_data.php?action=overview');
+                if (!data.success) return;
+                const s = data.stats;
+
+                main.innerHTML = `
+                    <h2 class="fw-bold mb-4 text-dark">Platform Analytics</h2>
+                    <div class="row g-4 mb-5">
+                        <div class="col-md-3"><div class="glass-panel stat-card bg-white h-100"><p class="stat-title">Total Revenue</p><h3 class="stat-value text-primary">₹${s.total_revenue.toLocaleString()}</h3><p class="small text-success m-0 fw-semibold"><i class="fa-solid fa-arrow-up"></i> Today: ₹${s.today_revenue}</p></div></div>
+                        <div class="col-md-3"><div class="glass-panel stat-card bg-white h-100" style="border-left-color:var(--secondary)"><p class="stat-title">Active Buyers</p><h3 class="stat-value">${s.active_buyers}</h3><p class="small text-success m-0 fw-semibold"><i class="fa-solid fa-arrow-up"></i> +${s.new_users_today} new today</p></div></div>
+                        <div class="col-md-3"><div class="glass-panel stat-card bg-white h-100" style="border-left-color:#3b82f6"><p class="stat-title">Registered Sellers</p><h3 class="stat-value">${s.registered_sellers}</h3><p class="small text-secondary m-0 fw-semibold">${s.total_products} products</p></div></div>
+                        <div class="col-md-3"><div class="glass-panel stat-card bg-white h-100" style="border-left-color:#ef4444"><p class="stat-title">Total Orders</p><h3 class="stat-value">${s.total_orders}</h3><p class="small text-warning m-0 fw-semibold">${s.pending_orders} pending</p></div></div>
+                    </div>
+                    <div class="glass-panel bg-white p-4">
+                        <div class="d-flex justify-content-between align-items-center mb-4">
+                            <h5 class="fw-bold m-0 text-dark">Recent Transactions</h5>
+                        </div>
+                        <div class="table-responsive">
+                            <table class="table-glass align-middle">
+                                <thead><tr><th>Order</th><th>Customer</th><th>Amount</th><th>Method</th><th>Date</th><th>Status</th></tr></thead>
+                                <tbody>${data.recent_transactions.map(t => `
+                                    <tr>
+                                        <td class="text-secondary small">#VH-${t.id}</td>
+                                        <td><div class="d-flex align-items-center gap-2"><img src="https://ui-avatars.com/api/?name=${encodeURIComponent(t.first_name)}+${encodeURIComponent(t.last_name)}&background=random" class="user-img-sm"><span class="fw-bold text-dark text-nowrap">${t.first_name} ${t.last_name}</span></div></td>
+                                        <td class="fw-bold">₹${parseFloat(t.total_amount).toFixed(0)}</td>
+                                        <td><span class="badge bg-light text-dark border">${t.payment_method || 'N/A'}</span></td>
+                                        <td class="text-secondary text-nowrap">${VegiHub.timeAgo(t.created_at)}</td>
+                                        <td><span class="badge-status status-${t.status === 'cancelled' ? 'cancelled' : (t.status === 'pending' || t.status === 'processing' || t.status === 'shipped' ? 'pending' : 'completed')}">${t.status}</span></td>
+                                    </tr>
+                                `).join('')}</tbody>
+                            </table>
+                        </div>
+                    </div>`;
+            } else if (section === 'users') {
+                const data = await VegiHub.api('api/admin_data.php?action=users');
+                if (!data.success) return;
+
+                main.innerHTML = `
+                    <h2 class="fw-bold mb-4 text-dark">User Management</h2>
+                    <div class="glass-panel bg-white p-4">
+                        <div class="table-responsive">
+                            <table class="table-glass align-middle">
+                                <thead><tr><th>User</th><th>Email</th><th>Role</th><th>Status</th><th>Joined</th><th>Actions</th></tr></thead>
+                                <tbody>${data.users.map(u => `
+                                    <tr>
+                                        <td><div class="d-flex align-items-center gap-2"><img src="https://ui-avatars.com/api/?name=${encodeURIComponent(u.first_name)}+${encodeURIComponent(u.last_name)}&background=random" class="user-img-sm"><span class="fw-bold text-dark">${u.first_name} ${u.last_name}</span></div></td>
+                                        <td class="text-secondary">${u.email}</td>
+                                        <td><span class="badge bg-${u.role === 'admin' ? 'danger' : u.role === 'seller' ? 'warning' : 'primary'} bg-opacity-10 text-${u.role === 'admin' ? 'danger' : u.role === 'seller' ? 'warning' : 'primary'} border">${u.role}</span></td>
+                                        <td>${u.is_banned ? '<span class="badge bg-danger">Banned</span>' : u.is_verified ? '<span class="badge bg-success">Verified</span>' : '<span class="badge bg-warning">Unverified</span>'}</td>
+                                        <td class="text-secondary small">${VegiHub.formatDate(u.created_at)}</td>
+                                        <td>${u.role !== 'admin' ? `
+                                            ${u.is_banned ? `<button class="btn btn-sm btn-success me-1" onclick="adminAction('unban_user', ${u.id})">Unban</button>` : `<button class="btn btn-sm btn-warning me-1" onclick="adminAction('ban_user', ${u.id})">Ban</button>`}
+                                            <button class="btn btn-sm btn-danger" onclick="if(confirm('Delete this user?')) adminAction('delete_user', ${u.id})">Delete</button>
+                                        ` : '<span class="text-secondary small">N/A</span>'}</td>
+                                    </tr>
+                                `).join('')}</tbody>
+                            </table>
+                        </div>
+                    </div>`;
+            } else if (section === 'messages') {
+                const data = await VegiHub.api('api/admin_data.php?action=messages');
+                if (!data.success) return;
+
+                main.innerHTML = `
+                    <h2 class="fw-bold mb-4 text-dark">Contact Messages</h2>
+                    <div class="glass-panel bg-white p-4">
+                        ${data.messages.length === 0 ? '<p class="text-secondary text-center py-4">No messages yet.</p>' :
+                        data.messages.map(m => `
+                            <div class="border-bottom py-3">
+                                <div class="d-flex justify-content-between"><strong>${m.name}</strong><small class="text-secondary">${VegiHub.timeAgo(m.created_at)}</small></div>
+                                <small class="text-primary">${m.email}</small>
+                                <p class="text-secondary small mt-1 mb-0"><strong>${m.subject}:</strong> ${m.message}</p>
+                            </div>
+                        `).join('')}
+                    </div>`;
+            } else if (section === 'profile') {
+                const data = await VegiHub.api('api/profile.php');
+                if (!data.success) return;
+                const u = data.user;
+                main.innerHTML = `
+                    <h2 class="fw-bold mb-4 text-dark"><i class="fa-solid fa-user-pen text-primary me-2"></i>Edit Profile</h2>
+                    <div class="row g-4">
+                        <div class="col-lg-8">
+                            <div class="glass-panel bg-white p-4 p-md-5">
+                                <div class="mb-3"><label class="form-label fw-semibold text-dark">Name</label><input type="text" class="form-control form-control-custom bg-light" value="${u.first_name} ${u.last_name}" disabled></div>
+                                <div class="mb-3"><label class="form-label fw-semibold text-dark">Email</label><input type="email" class="form-control form-control-custom bg-light" value="${u.email}" disabled></div>
+                                <div class="mb-3"><label class="form-label fw-semibold text-dark">Mobile</label><input type="tel" id="profMobile" class="form-control form-control-custom" value="${u.mobile || ''}" pattern="[6-9][0-9]{9}"></div>
+                                <div class="mb-3"><label class="form-label fw-semibold text-dark">Address</label><input type="text" id="profAddress" class="form-control form-control-custom" value="${u.address || ''}"></div>
+                                <div class="mb-3"><label class="form-label fw-semibold text-dark">Pincode</label><input type="text" id="profPincode" class="form-control form-control-custom" value="${u.pincode || ''}" pattern="[1-9][0-9]{5}"></div>
+                                <div class="mb-3">
+                                    <label class="form-label fw-semibold text-dark">Profile Photo</label>
+                                    <div class="d-flex align-items-center gap-3 mb-2">
+                                        <img id="profPhotoPreview" src="${u.profile_photo_url || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(u.first_name) + '&background=10b981&color=fff&size=60'}" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #10b981;">
+                                        <input type="file" id="profPhotoFile" class="form-control form-control-custom" accept="image/*">
+                                    </div>
+                                    <small class="text-secondary">Upload a new photo (JPG, PNG, max 5MB)</small>
+                                </div>
+                                <div id="profAlert" class="alert d-none py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold"></div>
+                                <button class="btn-custom btn-primary-custom" onclick="saveAdminProfile()"><i class="fa-solid fa-save me-2"></i>Save Changes</button>
+                            </div>
+                            <div class="glass-panel bg-white p-4 p-md-5 mt-4">
+                                <h5 class="fw-bold mb-3 text-dark"><i class="fa-solid fa-lock text-primary me-2"></i>Change Password</h5>
+                                <div class="mb-3"><label class="form-label fw-semibold text-dark">Current Password</label><input type="password" id="profCurPwd" class="form-control form-control-custom"></div>
+                                <div class="mb-3"><label class="form-label fw-semibold text-dark">New Password</label><input type="password" id="profNewPwd" class="form-control form-control-custom" minlength="6"></div>
+                                <div id="pwdAlert" class="alert d-none py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold"></div>
+                                <button class="btn-custom btn-primary-custom" onclick="changeAdminPassword()"><i class="fa-solid fa-key me-2"></i>Update Password</button>
+                            </div>
+                        </div>
+                    </div>`;
+
+                // Live preview for profile photo
+                document.getElementById('profPhotoFile').addEventListener('change', function () {
+                    if (this.files && this.files[0]) {
+                        const reader = new FileReader();
+                        reader.onload = (e) => { document.getElementById('profPhotoPreview').src = e.target.result; };
+                        reader.readAsDataURL(this.files[0]);
+                    }
+                });
+            }
+        }
+
+        async function saveAdminProfile() {
+            const alertEl = document.getElementById('profAlert');
+            let photoUrl = null;
+
+            const photoInput = document.getElementById('profPhotoFile');
+            if (photoInput && photoInput.files && photoInput.files[0]) {
+                const uploadRes = await VegiHub.uploadFile(photoInput, 'profile');
+                if (!uploadRes.success) {
+                    alertEl.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold bg-danger bg-opacity-10 text-danger';
+                    alertEl.textContent = uploadRes.message;
+                    alertEl.classList.remove('d-none');
+                    return;
+                }
+                photoUrl = uploadRes.url;
+            }
+
+            const payload = {
+                mobile: document.getElementById('profMobile').value,
+                address: document.getElementById('profAddress').value,
+                pincode: document.getElementById('profPincode').value
+            };
+            if (photoUrl) payload.profile_photo_url = photoUrl;
+
+            const data = await VegiHub.api('api/profile.php', 'PUT', payload);
+            alertEl.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold ' + (data.success ? 'bg-success bg-opacity-10 text-success' : 'bg-danger bg-opacity-10 text-danger');
+            alertEl.textContent = data.message;
+            alertEl.classList.remove('d-none');
+            if (data.success) { await VegiHub.checkSession(); }
+        }
+
+        async function changeAdminPassword() {
+            const alertEl = document.getElementById('pwdAlert');
+            const data = await VegiHub.api('api/profile.php', 'PUT', {
+                current_password: document.getElementById('profCurPwd').value,
+                new_password: document.getElementById('profNewPwd').value
+            });
+            alertEl.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold ' + (data.success ? 'bg-success bg-opacity-10 text-success' : 'bg-danger bg-opacity-10 text-danger');
+            alertEl.textContent = data.message;
+            alertEl.classList.remove('d-none');
+            if (data.success) { document.getElementById('profCurPwd').value = ''; document.getElementById('profNewPwd').value = ''; }
+        }
+
+        async function adminAction(action, userId) {
+            const data = await VegiHub.api('api/admin_data.php', 'POST', { action, user_id: userId });
+            VegiHub.showToast(data.message, data.success ? 'success' : 'danger');
+            if (data.success) {
+                const usersLink = document.querySelectorAll('.sidebar-link')[1];
+                loadSection('users', usersLink);
+            }
+        }
+    </script>
+</body>
+
+</html>

@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Product | Vegi Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .product-header {
+            padding: 6rem 0 2rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.05), rgba(245, 158, 11, 0.05));
+        }
+
+        .product-img {
+            width: 100%;
+            height: 400px;
+            object-fit: cover;
+            border-radius: 16px;
+        }
+
+        .qty-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .qty-btn {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: 2px solid var(--primary);
+            background: white;
+            color: var(--primary);
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+
+        .qty-btn:hover {
+            background: var(--primary);
+            color: white;
+        }
+
+        .qty-display {
+            font-size: 1.2rem;
+            font-weight: 700;
+            min-width: 40px;
+            text-align: center;
+        }
+
+        .recipe-card {
+            background: #f0fdf4;
+            border-radius: 12px;
+            padding: 16px;
+            border-left: 4px solid var(--primary);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand nav-brand" href="index.html"><i class="fa-solid fa-leaf"></i>
+                Vegi<span>Hub</span></a>
+            <button class="navbar-toggler border-0 shadow-none" type="button"><i
+                    class="fa-solid fa-bars fs-3 text-dark"></i></button>
+            <div class="navbar-collapse-custom ms-auto flex-grow-0 d-lg-block">
+                <ul class="navbar-nav align-items-lg-center nav-links gap-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="cart.html" class="position-relative text-dark fs-5">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span
+                                class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                style="font-size: 0.6rem; display: none;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-3 nav-login-btn"><a href="login.html"
+                            class="btn-custom btn-primary-custom text-white px-4">Login</a></li>
+                    <li class="nav-item ms-lg-3 nav-user-menu d-none">
+                        <div class="dropdown">
+                            <a href="#"
+                                class="d-flex align-items-center gap-2 text-dark text-decoration-none dropdown-toggle"
+                                data-bs-toggle="dropdown">
+                                <img class="nav-user-avatar"
+                                    src="https://ui-avatars.com/api/?name=U&background=10b981&color=fff&size=36"
+                                    alt="Profile"
+                                    style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981;">
+                                <span class="nav-user-name fw-semibold">User</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" id="dashboardLink"><i
+                                            class="fa-solid fa-gauge me-2"></i>Dashboard</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item text-danger" href="#" onclick="VegiHub.logout()"><i
+                                            class="fa-solid fa-sign-out me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="product-header"></div>
+
+    <section class="py-5" style="background: var(--light);">
+        <div class="container">
+            <div id="productContent" class="row g-5">
+                <div class="col-12 text-center py-5">
+                    <i class="fa-solid fa-spinner fa-spin fs-1 text-primary"></i>
+                    <p class="text-secondary mt-3">Loading product...</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- AI Recipe Section -->
+    <section class="py-5 bg-white" id="recipeSection" style="display: none;">
+        <div class="container">
+            <h3 class="fw-bold text-dark mb-4"><i class="fa-solid fa-robot text-primary me-2"></i>AI Recipe Ideas</h3>
+            <div id="recipeContent" class="row g-3"></div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <a class="nav-brand text-white mb-3 d-inline-block" href="index.html">
+                        <i class="fa-solid fa-leaf text-primary"></i> Vegi<span class="text-secondary">Hub</span>
+                    </a>
+                    <p class="text-secondary mb-4">Your one-stop destination for the freshest, organic, and locally
+                        sourced vegetables.</p>
+                </div>
+                <div class="col-lg-8 text-end align-self-end">
+                    <span class="text-secondary">&copy; 2026 Vegi Hub. All rights reserved.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let productQty = 1;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            const params = new URLSearchParams(window.location.search);
+            const id = params.get('id');
+            if (!id) { window.location.href = 'shop.html'; return; }
+
+            const data = await VegiHub.api('api/products.php?id=' + id);
+            if (!data.success) { window.location.href = 'shop.html'; return; }
+
+            const p = data.product;
+            document.title = p.name + ' | Vegi Hub';
+
+            document.getElementById('productContent').innerHTML = `
+                <div class="col-lg-6 animate-on-scroll">
+                    <img src="${p.image_url}" alt="${p.name}" class="product-img shadow-sm" 
+                         onerror="this.src='https://placehold.co/600x400/f0fdf4/10b981?text=${encodeURIComponent(p.name)}'">
+                </div>
+                <div class="col-lg-6 animate-on-scroll">
+                    <div class="glass-panel bg-white p-4 p-md-5">
+                        <div class="d-flex gap-2 mb-3">
+                            <span class="badge bg-light text-secondary border">${p.category || 'Vegetable'}</span>
+                            ${p.is_organic ? '<span class="badge bg-success bg-opacity-10 text-success border border-success">🌿 Organic</span>' : ''}
+                            ${p.stock > 0 ? '<span class="badge bg-primary bg-opacity-10 text-primary border border-primary">In Stock</span>' : '<span class="badge bg-danger bg-opacity-10 text-danger border border-danger">Out of Stock</span>'}
+                        </div>
+                        <h2 class="fw-bold text-dark mb-2">${p.name}</h2>
+                        <p class="text-secondary mb-4">${p.description || ''}</p>
+                        
+                        <div class="d-flex align-items-baseline gap-2 mb-4">
+                            <span class="fs-2 fw-bold text-primary">₹${parseFloat(p.price).toFixed(0)}</span>
+                            <span class="text-secondary">per ${p.unit}</span>
+                        </div>
+
+                        <div class="d-flex align-items-center gap-4 mb-4">
+                            <div>
+                                <label class="form-label fw-semibold text-secondary small">Quantity</label>
+                                <div class="qty-control">
+                                    <button class="qty-btn" onclick="changeQty(-1)"><i class="fa-solid fa-minus"></i></button>
+                                    <span class="qty-display" id="qtyDisplay">1</span>
+                                    <button class="qty-btn" onclick="changeQty(1)"><i class="fa-solid fa-plus"></i></button>
+                                </div>
+                            </div>
+                            <div>
+                                <label class="form-label fw-semibold text-secondary small">Total</label>
+                                <div class="fs-4 fw-bold text-dark" id="totalPrice">₹${parseFloat(p.price).toFixed(0)}</div>
+                            </div>
+                        </div>
+
+                        <button class="btn-custom btn-primary-custom w-100 py-3 fs-5 mb-3" onclick="addProductToCart(${p.id})" ${p.stock <= 0 ? 'disabled' : ''}>
+                            <i class="fa-solid fa-cart-plus me-2"></i>Add to Cart
+                        </button>
+
+                        <div class="row g-3 mt-3">
+                            <div class="col-6">
+                                <div class="text-center p-3 rounded-3" style="background: rgba(16,185,129,0.05);">
+                                    <i class="fa-solid fa-truck text-primary mb-1"></i>
+                                    <p class="small mb-0 fw-semibold">Free Delivery <span class="text-secondary fw-normal">over ₹500</span></p>
+                                </div>
+                            </div>
+                            <div class="col-6">
+                                <div class="text-center p-3 rounded-3" style="background: rgba(16,185,129,0.05);">
+                                    <i class="fa-solid fa-store text-primary mb-1"></i>
+                                    <p class="small mb-0 fw-semibold">${p.seller_first_name || ''} <span class="text-secondary fw-normal">${p.seller_address || ''}</span></p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            // Store price for qty calculation
+            window._productPrice = parseFloat(p.price);
+
+            // Load AI recipes
+            loadRecipes(p.name);
+        });
+
+        function changeQty(delta) {
+            productQty = Math.max(1, productQty + delta);
+            document.getElementById('qtyDisplay').textContent = productQty;
+            document.getElementById('totalPrice').textContent = '₹' + (window._productPrice * productQty).toFixed(0);
+        }
+
+        async function addProductToCart(id) {
+            await VegiHub.addToCart(id, productQty);
+        }
+
+        async function loadRecipes(vegName) {
+            const section = document.getElementById('recipeSection');
+            const content = document.getElementById('recipeContent');
+
+            const data = await VegiHub.api('api/ai_recipe.php', 'POST', { vegetable: vegName });
+
+            if (data.success) {
+                section.style.display = 'block';
+                if (data.recipes_text) {
+                    content.innerHTML = `<div class="col-12"><div class="recipe-card"><div style="white-space: pre-line;">${data.recipes_text}</div></div></div>`;
+                } else if (data.recipes) {
+                    content.innerHTML = data.recipes.map(r => `
+                        <div class="col-md-4">
+                            <div class="recipe-card h-100">
+                                <h6 class="fw-bold text-dark mb-1">${r.name}</h6>
+                                <p class="small text-secondary mb-1"><i class="fa-regular fa-clock me-1"></i>${r.time}</p>
+                                <p class="small text-dark mb-2">${r.description}</p>
+                                <p class="small text-secondary mb-0"><strong>Ingredients:</strong> ${r.ingredients}</p>
+                            </div>
+                        </div>
+                    `).join('');
+                }
+
+                if (data.is_fallback) {
+                    VegiHub.showToast('AI recipes are unavailable. Showing basic recipe ideas instead.', 'warning');
+                }
+            }
+        }
+    </script>
+</body>
+
+</html>

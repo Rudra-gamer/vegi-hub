@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+    <meta http-equiv="Pragma" content="no-cache">
+    <meta http-equiv="Expires" content="0">
+    <title>My Account | Vegi Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .profile-img {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid var(--white);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .order-product-img {
+            width: 40px;
+            height: 40px;
+            border-radius: 8px;
+            object-fit: cover;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom scrolled" style="background: var(--dark);">
+        <div class="container-fluid px-4">
+            <a class="navbar-brand nav-brand text-white" href="index.html">
+                <i class="fa-solid fa-leaf text-primary"></i> Vegi<span>Hub</span>
+            </a>
+            <div class="d-flex align-items-center gap-3">
+                <a href="shop.html" class="text-white text-decoration-none"><i
+                        class="fa-solid fa-store me-1"></i>Shop</a>
+                <a href="cart.html" class="text-white text-decoration-none"><i
+                        class="fa-solid fa-cart-shopping me-1"></i>Cart</a>
+                <a href="#" class="text-white text-decoration-none" onclick="VegiHub.logout()"><i
+                        class="fa-solid fa-sign-out me-1"></i>Logout</a>
+                <button id="sidebarToggler" class="navbar-toggler border-0 shadow-none d-lg-none" type="button"><i
+                        class="fa-solid fa-bars fs-3 text-white"></i></button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-layout">
+        <aside class="sidebar">
+            <div class="text-center mb-4 pt-3">
+                <img id="buyerAvatar" src="https://ui-avatars.com/api/?name=User&background=10b981&color=fff" alt="User"
+                    class="profile-img mb-3">
+                <h5 class="fw-bold m-0" id="buyerName">User</h5>
+                <p class="small text-secondary mb-0" id="buyerEmail">user@email.com</p>
+            </div>
+            <div class="d-flex flex-column gap-1">
+                <a href="#" class="sidebar-link active" onclick="loadBuyerSection('dashboard', this)"><i class="fa-solid fa-gauge w-20px text-center"></i>
+                    Dashboard</a>
+                <a href="shop.html" class="sidebar-link"><i class="fa-solid fa-store w-20px text-center"></i> Shop</a>
+                <a href="cart.html" class="sidebar-link"><i class="fa-solid fa-cart-shopping w-20px text-center"></i>
+                    Cart</a>
+                <a href="#" class="sidebar-link" onclick="loadBuyerSection('profile', this)"><i
+                        class="fa-solid fa-user-pen w-20px text-center"></i>
+                    Edit Profile</a>
+                <a href="#" class="sidebar-link text-danger mt-4" onclick="VegiHub.logout()">
+                    <i class="fa-solid fa-arrow-right-from-bracket w-20px text-center"></i> Logout
+                </a>
+            </div>
+        </aside>
+
+        <main class="dashboard-content fade-in" id="buyerMain">
+            <div class="text-center py-5"><i class="fa-solid fa-spinner fa-spin fs-1 text-primary"></i></div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await VegiHub.checkSession();
+            if (!VegiHub.currentUser || VegiHub.currentUser.role !== 'buyer') {
+                window.location.replace('login.html'); return;
+            }
+
+            const u = VegiHub.currentUser;
+            document.getElementById('buyerName').textContent = u.first_name + ' ' + u.last_name;
+            document.getElementById('buyerEmail').textContent = u.email;
+            document.getElementById('buyerAvatar').src = u.profile_photo_url || ('https://ui-avatars.com/api/?name=' + encodeURIComponent(u.first_name) + '&background=10b981&color=fff');
+
+            loadBuyerDashboard();
+        });
+
+        function loadBuyerSection(section, linkEl = null) {
+            // Update sidebar active
+            document.querySelectorAll('.sidebar-link').forEach(l => { l.classList.remove('active'); });
+            if (linkEl) linkEl.classList.add('active');
+            if (section === 'profile') {
+                loadProfileSection();
+            } else {
+                loadBuyerDashboard();
+            }
+        }
+
+        async function loadBuyerDashboard() {
+            const data = await VegiHub.api('api/buyer_data.php');
+            if (!data.success) return;
+            const s = data.stats;
+            const main = document.getElementById('buyerMain');
+
+            main.innerHTML = `
+                <h2 class="fw-bold mb-4 text-dark">Welcome back, ${data.profile.first_name}! 👋</h2>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-md-3"><div class="glass-panel stat-card bg-white h-100"><p class="stat-title">Total Spent</p><h3 class="stat-value text-primary">₹${s.total_spent.toLocaleString()}</h3></div></div>
+                    <div class="col-md-3"><div class="glass-panel stat-card bg-white h-100" style="border-left-color:var(--secondary)"><p class="stat-title">Total Orders</p><h3 class="stat-value">${s.total_orders}</h3></div></div>
+                    <div class="col-md-3"><div class="glass-panel stat-card bg-white h-100" style="border-left-color:#3b82f6"><p class="stat-title">Active Orders</p><h3 class="stat-value">${s.active_orders}</h3></div></div>
+                    <div class="col-md-3"><div class="glass-panel stat-card bg-white h-100" style="border-left-color:#ef4444"><p class="stat-title">Cart Items</p><h3 class="stat-value">${s.cart_items}</h3></div></div>
+                </div>
+
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="glass-panel bg-white p-4">
+                            <h5 class="fw-bold mb-4 text-dark">Recent Orders</h5>
+                            ${data.recent_orders.length === 0 ? `
+                                <div class="text-center py-4">
+                                    <i class="fa-solid fa-bag-shopping fs-1 text-secondary" style="opacity:0.3;"></i>
+                                    <p class="text-secondary mt-2">No orders yet. <a href="shop.html" class="text-primary text-decoration-none fw-bold">Start shopping!</a></p>
+                                </div>
+                            ` : `
+                                <div class="d-flex flex-column gap-3">
+                                    ${data.recent_orders.map(o => `
+                                        <div class="border rounded-3 p-3">
+                                            <div class="d-flex justify-content-between align-items-center mb-2">
+                                                <div>
+                                                    <span class="fw-bold text-dark">#VH-${o.id}</span>
+                                                    <span class="badge-status ms-2 status-${o.status === 'cancelled' ? 'cancelled' : (o.status === 'pending' || o.status === 'processing' || o.status === 'shipped' ? 'pending' : 'completed')}">${o.status}</span>
+                                                </div>
+                                                <div class="text-end">
+                                                    <div class="fw-bold text-primary">₹${parseFloat(o.total_amount).toFixed(0)}</div>
+                                                    <small class="text-secondary">${VegiHub.formatDate(o.created_at)}</small>
+                                                </div>
+                                            </div>
+                                            <div class="d-flex gap-2 flex-wrap">
+                                                ${(o.items || []).map(i => `
+                                                    <div class="d-flex align-items-center gap-2 bg-light rounded-pill ps-1 pe-3 py-1">
+                                                        <img src="${i.image_url}" class="order-product-img" onerror="this.src='https://placehold.co/40/f0fdf4/10b981?text=V'">
+                                                        <span class="small fw-semibold">${i.name} x${i.quantity}</span>
+                                                    </div>
+                                                `).join('')}
+                                            </div>
+                                            <small class="text-secondary mt-1 d-block"><i class="fa-solid fa-credit-card me-1"></i>${o.payment_method || 'N/A'}</small>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            `}
+                        </div>
+                    </div>
+                    <div class="col-lg-4">
+                        <div class="glass-panel bg-white p-4">
+                            <h5 class="fw-bold mb-4 text-dark">Profile Info</h5>
+                            <div class="d-flex flex-column gap-3">
+                                <div><small class="text-secondary">Full Name</small><p class="fw-semibold text-dark m-0">${data.profile.first_name} ${data.profile.last_name}</p></div>
+                                <div><small class="text-secondary">Email</small><p class="fw-semibold text-dark m-0">${data.profile.email}</p></div>
+                                <div><small class="text-secondary">Mobile</small><p class="fw-semibold text-dark m-0">+91 ${data.profile.mobile}</p></div>
+                                <div><small class="text-secondary">Address</small><p class="fw-semibold text-dark m-0">${data.profile.address || '-'}</p></div>
+                                <div><small class="text-secondary">Pincode</small><p class="fw-semibold text-dark m-0">${data.profile.pincode || '-'}</p></div>
+                                <div><small class="text-secondary">Member Since</small><p class="fw-semibold text-dark m-0">${VegiHub.formatDate(data.profile.created_at)}</p></div>
+                            </div>
+                        </div>
+
+                        <div class="glass-panel bg-white p-4 mt-4 text-center">
+                            <a href="shop.html" class="btn-custom btn-primary-custom w-100"><i class="fa-solid fa-store me-2"></i>Continue Shopping</a>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        async function loadProfileSection() {
+            const data = await VegiHub.api('api/profile.php');
+            if (!data.success) return;
+            const u = data.user;
+            const main = document.getElementById('buyerMain');
+
+            main.innerHTML = `
+                <h2 class="fw-bold mb-4 text-dark"><i class="fa-solid fa-user-pen text-primary me-2"></i>Edit Profile</h2>
+                <div class="row g-4">
+                    <div class="col-lg-8">
+                        <div class="glass-panel bg-white p-4 p-md-5">
+                            <div class="mb-3"><label class="form-label fw-semibold text-dark">Name</label><input type="text" class="form-control form-control-custom bg-light" value="${u.first_name} ${u.last_name}" disabled></div>
+                            <div class="mb-3"><label class="form-label fw-semibold text-dark">Email</label><input type="email" class="form-control form-control-custom bg-light" value="${u.email}" disabled></div>
+                            <div class="mb-3"><label class="form-label fw-semibold text-dark">Mobile</label><input type="tel" id="profMobile" class="form-control form-control-custom" value="${u.mobile || ''}" pattern="[6-9][0-9]{9}"></div>
+                            <div class="mb-3"><label class="form-label fw-semibold text-dark">Address</label><input type="text" id="profAddress" class="form-control form-control-custom" value="${u.address || ''}"></div>
+                            <div class="mb-3"><label class="form-label fw-semibold text-dark">Pincode</label><input type="text" id="profPincode" class="form-control form-control-custom" value="${u.pincode || ''}" pattern="[1-9][0-9]{5}"></div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold text-dark">Profile Photo</label>
+                                <div class="d-flex align-items-center gap-3 mb-2">
+                                    <img id="profPhotoPreview" src="${u.profile_photo_url || 'https://ui-avatars.com/api/?name=' + encodeURIComponent(u.first_name) + '&background=10b981&color=fff&size=60'}" style="width:60px;height:60px;border-radius:50%;object-fit:cover;border:2px solid #10b981;">
+                                    <input type="file" id="profPhotoFile" class="form-control form-control-custom" accept="image/*">
+                                </div>
+                                <small class="text-secondary">Upload a new photo (JPG, PNG, max 5MB)</small>
+                            </div>
+                            <div id="profAlert" class="alert d-none py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold"></div>
+                            <button class="btn-custom btn-primary-custom" onclick="saveProfile()"><i class="fa-solid fa-save me-2"></i>Save Changes</button>
+                        </div>
+
+                        <div class="glass-panel bg-white p-4 p-md-5 mt-4">
+                            <h5 class="fw-bold mb-3 text-dark"><i class="fa-solid fa-lock text-primary me-2"></i>Change Password</h5>
+                            <div class="mb-3"><label class="form-label fw-semibold text-dark">Current Password</label><input type="password" id="profCurPwd" class="form-control form-control-custom"></div>
+                            <div class="mb-3"><label class="form-label fw-semibold text-dark">New Password</label><input type="password" id="profNewPwd" class="form-control form-control-custom" minlength="6"></div>
+                            <div id="pwdAlert" class="alert d-none py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold"></div>
+                            <button class="btn-custom btn-primary-custom" onclick="changePassword()"><i class="fa-solid fa-key me-2"></i>Update Password</button>
+                        </div>
+                    </div>
+                </div>`;
+
+            // Live preview for selected photo
+            document.getElementById('profPhotoFile').addEventListener('change', function () {
+                if (this.files && this.files[0]) {
+                    const reader = new FileReader();
+                    reader.onload = (e) => { document.getElementById('profPhotoPreview').src = e.target.result; };
+                    reader.readAsDataURL(this.files[0]);
+                }
+            });
+        }
+
+        async function saveProfile() {
+            const alertEl = document.getElementById('profAlert');
+            let photoUrl = null;
+
+            // Upload photo if a new file was selected
+            const photoInput = document.getElementById('profPhotoFile');
+            if (photoInput && photoInput.files && photoInput.files[0]) {
+                const uploadRes = await VegiHub.uploadFile(photoInput, 'profile');
+                if (!uploadRes.success) {
+                    alertEl.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold bg-danger bg-opacity-10 text-danger';
+                    alertEl.textContent = uploadRes.message;
+                    alertEl.classList.remove('d-none');
+                    return;
+                }
+                photoUrl = uploadRes.url;
+            }
+
+            const payload = {
+                mobile: document.getElementById('profMobile').value,
+                address: document.getElementById('profAddress').value,
+                pincode: document.getElementById('profPincode').value
+            };
+            if (photoUrl) payload.profile_photo_url = photoUrl;
+
+            const data = await VegiHub.api('api/profile.php', 'PUT', payload);
+            alertEl.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold ' + (data.success ? 'bg-success bg-opacity-10 text-success' : 'bg-danger bg-opacity-10 text-danger');
+            alertEl.textContent = data.message;
+            alertEl.classList.remove('d-none');
+            if (data.success) { await VegiHub.checkSession(); }
+        }
+
+        async function changePassword() {
+            const alertEl = document.getElementById('pwdAlert');
+            const data = await VegiHub.api('api/profile.php', 'PUT', {
+                current_password: document.getElementById('profCurPwd').value,
+                new_password: document.getElementById('profNewPwd').value
+            });
+            alertEl.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold ' + (data.success ? 'bg-success bg-opacity-10 text-success' : 'bg-danger bg-opacity-10 text-danger');
+            alertEl.textContent = data.message;
+            alertEl.classList.remove('d-none');
+            if (data.success) { document.getElementById('profCurPwd').value = ''; document.getElementById('profNewPwd').value = ''; }
+        }
+    </script>
+</body>
+
+</html>

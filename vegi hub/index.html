@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vegi Hub | Fresh Vegetables Online</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand nav-brand" href="index.html">
+                <i class="fa-solid fa-leaf"></i> Vegi<span>Hub</span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button">
+                <i class="fa-solid fa-bars fs-3 text-dark"></i>
+            </button>
+            <div class="navbar-collapse-custom ms-auto flex-grow-0 d-lg-block">
+                <ul class="navbar-nav align-items-lg-center nav-links gap-2">
+                    <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="cart.html" class="position-relative text-dark fs-5">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span
+                                class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                style="font-size: 0.6rem; display: none;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-3 nav-login-btn">
+                        <a href="login.html" class="btn-custom btn-primary-custom text-white px-4">Login</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 nav-user-menu d-none">
+                        <div class="dropdown">
+                            <a href="#"
+                                class="d-flex align-items-center gap-2 text-dark text-decoration-none dropdown-toggle"
+                                data-bs-toggle="dropdown">
+                                <img class="nav-user-avatar"
+                                    src="https://ui-avatars.com/api/?name=U&background=10b981&color=fff&size=36"
+                                    alt="Profile"
+                                    style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981;">
+                                <span class="nav-user-name fw-semibold">User</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" id="dashboardLink"><i
+                                            class="fa-solid fa-gauge me-2"></i>Dashboard</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item text-danger" href="#" onclick="VegiHub.logout()"><i
+                                            class="fa-solid fa-sign-out me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section">
+        <div class="hero-bg-shape"></div>
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-6 mb-5 mb-lg-0 fade-in">
+                    <span class="badge bg-success text-white px-3 py-2 rounded-pill mb-3">100% Organic</span>
+                    <h1 class="hero-content">Fresh Vegetables <br>Delivered To You</h1>
+                    <p class="hero-content">Experience the farm-fresh taste directly from local farmers to your
+                        doorstep. Healthy, organic, and always fresh.</p>
+                    <div class="d-flex gap-3">
+                        <a href="shop.html" class="btn-custom btn-primary-custom">Shop Now <i
+                                class="fa-solid fa-arrow-right ms-2"></i></a>
+                        <a href="about.html" class="btn-custom btn-secondary-custom">Explore Farm</a>
+                    </div>
+                </div>
+                <div class="col-lg-6 text-center fade-in" style="animation-delay: 0.2s;">
+                    <img src="https://images.unsplash.com/photo-1597362925123-77861d3fbac7?ixlib=rb-4.0.3&auto=format&fit=crop&w=800&q=80"
+                        alt="Fresh Vegetables" class="img-fluid rounded-circle shadow-lg"
+                        style="max-height: 500px; object-fit: cover; border: 15px solid white;">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-white">
+        <div class="container">
+            <h2 class="section-title animate-on-scroll">Shop By Category</h2>
+            <div class="row g-4 mt-4">
+                <div class="col-6 col-md-3 animate-on-scroll" style="animation-delay: 0.1s;">
+                    <div class="glass-panel category-card">
+                        <i class="fa-solid fa-carrot category-icon"></i>
+                        <h5 class="fw-bold m-0">Roots</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 animate-on-scroll" style="animation-delay: 0.2s;">
+                    <div class="glass-panel category-card">
+                        <i class="fa-solid fa-leaf category-icon"></i>
+                        <h5 class="fw-bold m-0">Greens</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 animate-on-scroll" style="animation-delay: 0.3s;">
+                    <div class="glass-panel category-card">
+                        <i class="fa-solid fa-pepper-hot category-icon"></i>
+                        <h5 class="fw-bold m-0">Nightshades</h5>
+                    </div>
+                </div>
+                <div class="col-6 col-md-3 animate-on-scroll" style="animation-delay: 0.4s;">
+                    <div class="glass-panel category-card">
+                        <i class="fa-solid fa-seedling category-icon"></i>
+                        <h5 class="fw-bold m-0">Herbs</h5>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" style="background: var(--light);">
+        <div class="container">
+            <div class="d-flex justify-content-between align-items-end mb-5">
+                <h2 class="section-title m-0" style="left: 0; transform: none;">Featured Products</h2>
+                <a href="shop.html" class="text-primary fw-bold text-decoration-none">View All <i
+                        class="fa-solid fa-arrow-right ms-1"></i></a>
+            </div>
+            <div class="row g-4" id="featuredProducts">
+                <div class="col-12 text-center py-4"><i class="fa-solid fa-spinner fa-spin fs-1 text-primary"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <a class="nav-brand text-white mb-3 d-inline-block" href="index.html">
+                        <i class="fa-solid fa-leaf text-primary"></i> Vegi<span class="text-secondary">Hub</span>
+                    </a>
+                    <p class="text-secondary mb-4">Your one-stop destination for the freshest, organic, and locally
+                        sourced vegetables. Healthy living starts here.</p>
+                    <div class="d-flex gap-2">
+                        <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h5 class="text-white mb-4 fw-bold">Quick Links</h5>
+                    <ul class="d-flex flex-column gap-3 p-0">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="shop.html" class="footer-link">Shop</a></li>
+                        <li><a href="categories.html" class="footer-link">Categories</a></li>
+                        <li><a href="about.html" class="footer-link">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-6">
+                    <h5 class="text-white mb-4 fw-bold">Support</h5>
+                    <ul class="d-flex flex-column gap-3 p-0">
+                        <li><a href="login.html" class="footer-link">Login</a></li>
+                        <li><a href="register.html" class="footer-link">Register</a></li>
+                        <li><a href="faq.html" class="footer-link">FAQ</a></li>
+                        <li><a href="contact.html" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4">
+                    <h5 class="text-white mb-4 fw-bold">Newsletter</h5>
+                    <p class="text-secondary">Subscribe to our newsletter and get 10% off your first purchase.</p>
+                    <form class="d-flex mt-3 bg-white p-1 rounded-pill">
+                        <input type="email" class="form-control border-0 shadow-none bg-transparent ps-3"
+                            placeholder="Your email address" required>
+                        <button type="submit" class="btn-custom btn-primary-custom m-1 py-2">Subscribe</button>
+                    </form>
+                </div>
+            </div>
+            <hr class="border-secondary mt-5 mb-4 opacity-25">
+            <div class="text-center text-secondary">
+                &copy; 2026 Vegi Hub. All rights reserved.
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await VegiHub.checkSession();
+            // Set dashboard link
+            if (VegiHub.currentUser) {
+                const roles = { admin: 'admin_dashboard.html', seller: 'seller_dashboard.html', buyer: 'buyer_dashboard.html' };
+                const link = document.getElementById('dashboardLink');
+                if (link) link.href = roles[VegiHub.currentUser.role] || 'index.html';
+            }
+            // Load featured products from API
+            const data = await VegiHub.api('api/products.php?sort=newest');
+            const grid = document.getElementById('featuredProducts');
+            if (data.success && data.products.length > 0) {
+                grid.innerHTML = data.products.slice(0, 4).map((p, i) => `
+                    <div class="col-sm-6 col-lg-3 animate-on-scroll" style="animation-delay: ${0.1 * (i + 1)}s;">
+                        <div class="glass-panel product-card h-100">
+                            ${p.is_organic ? '<span class="product-badge">Organic</span>' : ''}
+                            <div class="product-img-wrap">
+                                <img src="${p.image_url}" alt="${p.name}" onerror="this.src='https://placehold.co/500x300/f0fdf4/10b981?text=${encodeURIComponent(p.name)}'">
+                            </div>
+                            <div class="product-info">
+                                <h3 class="product-title">${p.name}</h3>
+                                <div class="d-flex justify-content-between align-items-center mt-3">
+                                    <span class="product-price">₹${parseFloat(p.price).toFixed(0)}<span class="fs-6 text-muted fw-normal">/${p.unit}</span></span>
+                                    <button class="add-to-cart-btn" onclick="VegiHub.addToCart(${p.id})"><i class="fa-solid fa-plus"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+        });
+    </script>
+</body>
+
+</html>

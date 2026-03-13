@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cart | Vegi Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .cart-header {
+            padding: 8rem 0 4rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05));
+        }
+
+        .qty-input {
+            width: 50px;
+            text-align: center;
+            border: none;
+            background: transparent;
+            font-weight: 600;
+        }
+
+        .qty-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: none;
+            background: rgba(16, 185, 129, 0.2);
+            color: var(--primary-dark);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .qty-btn:hover {
+            background: var(--primary);
+            color: var(--white);
+        }
+
+        .cart-item-img {
+            width: 80px;
+            height: 80px;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        .remove-btn {
+            color: #ef4444;
+            background: rgba(239, 68, 68, 0.1);
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+            border: none;
+            cursor: pointer;
+        }
+
+        .remove-btn:hover {
+            background: #ef4444;
+            color: white;
+            transform: scale(1.1);
+        }
+
+        .empty-cart {
+            text-align: center;
+            padding: 4rem 2rem;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand nav-brand" href="index.html"><i class="fa-solid fa-leaf"></i>
+                Vegi<span>Hub</span></a>
+            <button class="navbar-toggler border-0 shadow-none" type="button"><i
+                    class="fa-solid fa-bars fs-3 text-dark"></i></button>
+            <div class="navbar-collapse-custom ms-auto flex-grow-0 d-lg-block">
+                <ul class="navbar-nav align-items-lg-center nav-links gap-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="cart.html" class="position-relative text-primary fs-5 active">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span
+                                class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                style="font-size: 0.6rem;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-3 nav-login-btn"><a href="login.html"
+                            class="btn-custom btn-primary-custom text-white px-4">Login</a></li>
+                    <li class="nav-item ms-lg-3 nav-user-menu d-none">
+                        <div class="dropdown">
+                            <a href="#"
+                                class="d-flex align-items-center gap-2 text-dark text-decoration-none dropdown-toggle"
+                                data-bs-toggle="dropdown">
+                                <img class="nav-user-avatar"
+                                    src="https://ui-avatars.com/api/?name=U&background=10b981&color=fff&size=36"
+                                    alt="Profile"
+                                    style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981;">
+                                <span class="nav-user-name fw-semibold">User</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" id="dashboardLink"><i
+                                            class="fa-solid fa-gauge me-2"></i>Dashboard</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item text-danger" href="#" onclick="VegiHub.logout()"><i
+                                            class="fa-solid fa-sign-out me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="cart-header text-center fade-in">
+        <div class="container">
+            <h1 class="display-4 fw-bold text-dark mb-2">Shopping Cart</h1>
+            <p class="lead text-secondary">Review your items and proceed to checkout</p>
+        </div>
+    </section>
+
+    <section class="py-5" style="background: var(--light);">
+        <div class="container">
+            <div id="cartContent">
+                <div class="text-center py-5"><i class="fa-solid fa-spinner fa-spin fs-1 text-primary"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <a class="nav-brand text-white mb-3 d-inline-block" href="index.html">
+                        <i class="fa-solid fa-leaf text-primary"></i> Vegi<span class="text-secondary">Hub</span>
+                    </a>
+                    <p class="text-secondary mb-4">Your one-stop destination for the freshest, organic, and locally
+                        sourced vegetables.</p>
+                </div>
+                <div class="col-lg-8 text-end align-self-end">
+                    <span class="text-secondary">&copy; 2026 Vegi Hub. All rights reserved.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', async () => {
+            await VegiHub.checkSession();
+            if (!VegiHub.currentUser) {
+                VegiHub.showToast('Please login to view your cart.', 'warning');
+                setTimeout(() => window.location.href = 'login.html', 1500);
+                return;
+            }
+            loadCart();
+        });
+
+        async function loadCart() {
+            const data = await VegiHub.api('api/cart.php');
+            const container = document.getElementById('cartContent');
+
+            if (!data.success || data.items.length === 0) {
+                container.innerHTML = `
+                    <div class="empty-cart glass-panel bg-white">
+                        <i class="fa-solid fa-cart-shopping fs-1 text-secondary mb-3" style="opacity: 0.3;"></i>
+                        <h4 class="fw-bold text-dark">Your cart is empty</h4>
+                        <p class="text-secondary mb-4">Looks like you haven't added any fresh veggies yet!</p>
+                        <a href="shop.html" class="btn-custom btn-primary-custom"><i class="fa-solid fa-store me-2"></i>Start Shopping</a>
+                    </div>`;
+                return;
+            }
+
+            const itemsHtml = data.items.map(item => `
+                <tr>
+                    <td>
+                        <div class="d-flex align-items-center gap-3">
+                            <img src="${item.image_url}" alt="${item.name}" class="cart-item-img shadow-sm"
+                                 onerror="this.src='https://placehold.co/80x80/f0fdf4/10b981?text=V'">
+                            <div>
+                                <h5 class="mb-1 text-dark fw-bold">${item.name}</h5>
+                                ${item.is_organic ? '<span class="badge bg-success bg-opacity-10 text-success border border-success small">Organic</span>' : ''}
+                            </div>
+                        </div>
+                    </td>
+                    <td class="fw-semibold text-secondary">₹${parseFloat(item.price).toFixed(0)}<span class="small fw-normal">/${item.unit}</span></td>
+                    <td>
+                        <div class="d-flex align-items-center bg-light rounded-pill p-1" style="width: max-content;">
+                            <button class="qty-btn" onclick="updateQty(${item.id}, ${item.quantity - 1})"><i class="fa-solid fa-minus fs-6"></i></button>
+                            <span class="qty-input">${item.quantity}</span>
+                            <button class="qty-btn" onclick="updateQty(${item.id}, ${item.quantity + 1})"><i class="fa-solid fa-plus fs-6"></i></button>
+                        </div>
+                    </td>
+                    <td class="fw-bold text-dark fs-5">₹${item.item_total.toFixed(0)}</td>
+                    <td class="text-end">
+                        <button class="remove-btn" onclick="removeItem(${item.id})"><i class="fa-solid fa-trash"></i></button>
+                    </td>
+                </tr>
+            `).join('');
+
+            container.innerHTML = `
+                <div class="row g-5">
+                    <div class="col-lg-8 animate-on-scroll">
+                        <div class="glass-panel p-4 bg-white">
+                            <div class="table-responsive">
+                                <table class="table-glass align-middle">
+                                    <thead><tr><th>Product</th><th>Price</th><th>Quantity</th><th>Subtotal</th><th></th></tr></thead>
+                                    <tbody>${itemsHtml}</tbody>
+                                </table>
+                            </div>
+                            <div class="d-flex justify-content-between align-items-center mt-4 pt-4 border-top">
+                                <a href="shop.html" class="btn-custom btn-secondary-custom"><i class="fa-solid fa-arrow-left ms-0 me-2"></i>Continue Shopping</a>
+                                <button class="btn-custom btn-primary-custom" style="background: var(--dark);" onclick="clearCart()">Clear Cart</button>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="col-lg-4 animate-on-scroll">
+                        <div class="glass-panel p-4 bg-white position-sticky" style="top: 100px;">
+                            <h4 class="fw-bold mb-4">Order Summary</h4>
+                            <div class="d-flex justify-content-between mb-3 text-secondary">
+                                <span>Subtotal</span>
+                                <span class="fw-semibold text-dark">₹${data.subtotal.toFixed(2)}</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3 text-secondary">
+                                <span>Shipping</span>
+                                <span class="fw-semibold text-dark">${data.shipping === 0 ? '<span class="text-success">FREE</span>' : '₹' + data.shipping.toFixed(2)}</span>
+                            </div>
+                            <div class="d-flex justify-content-between mb-3 text-secondary">
+                                <span>Tax (5% GST)</span>
+                                <span class="fw-semibold text-dark">₹${data.tax.toFixed(2)}</span>
+                            </div>
+                            <hr class="border-secondary opacity-25 my-4">
+                            <div class="d-flex justify-content-between mb-4">
+                                <span class="fw-bold fs-5">Total</span>
+                                <span class="fw-bold fs-4 text-primary">₹${data.total.toFixed(2)}</span>
+                            </div>
+                            ${data.subtotal < data.free_shipping_threshold ? `<p class="small text-secondary mb-3"><i class="fa-solid fa-truck me-1"></i>Add ₹${(data.free_shipping_threshold - data.subtotal).toFixed(0)} more for free shipping!</p>` : ''}
+                            <a href="checkout.html" class="btn-custom btn-primary-custom w-100 py-3 fs-5">Proceed to Checkout <i class="fa-solid fa-arrow-right ms-2"></i></a>
+                        </div>
+                    </div>
+                </div>`;
+        }
+
+        async function updateQty(cartId, newQty) {
+            if (newQty < 1) { removeItem(cartId); return; }
+            const res = await VegiHub.api('api/cart.php', 'PUT', { cart_id: cartId, quantity: newQty });
+            if (!res.success) {
+                VegiHub.showToast(res.message || 'Unable to update quantity.', 'danger');
+                return;
+            }
+            loadCart();
+        }
+
+        async function removeItem(cartId) {
+            const res = await VegiHub.api('api/cart.php', 'DELETE', { cart_id: cartId });
+            VegiHub.showToast(res.message || 'Item removed from cart.', res.success ? 'info' : 'danger');
+            if (!res.success) return;
+            loadCart();
+            VegiHub.updateCartBadge();
+        }
+
+        async function clearCart() {
+            const res = await VegiHub.api('api/cart.php', 'DELETE', {});
+            VegiHub.showToast(res.message || 'Cart cleared.', res.success ? 'info' : 'danger');
+            if (!res.success) return;
+            loadCart();
+            VegiHub.updateCartBadge();
+        }
+    </script>
+</body>
+
+</html>

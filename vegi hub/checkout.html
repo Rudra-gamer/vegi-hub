@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Checkout | Vegi Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .checkout-header {
+            padding: 8rem 0 4rem;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.05), rgba(16, 185, 129, 0.1));
+        }
+
+        .section-title-sm {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .section-title-sm i {
+            color: var(--primary);
+        }
+
+        .payment-option {
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            padding: 1rem;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--white);
+            margin-bottom: 1rem;
+            display: block;
+            width: 100%;
+        }
+
+        .payment-option:hover {
+            border-color: var(--primary);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .payment-option input[type="radio"] {
+            display: none;
+        }
+
+        .payment-option:has(input[type="radio"]:checked) {
+            border-color: var(--primary);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .payment-option:has(input[type="radio"]:checked) .check-circle {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .check-circle {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            border: 2px solid var(--gray-400);
+            display: inline-block;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .check-circle::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 8px;
+            height: 8px;
+            background: white;
+            border-radius: 50%;
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand nav-brand" href="index.html"><i class="fa-solid fa-leaf"></i>
+                Vegi<span>Hub</span></a>
+            <button class="navbar-toggler border-0 shadow-none" type="button"><i
+                    class="fa-solid fa-bars fs-3 text-dark"></i></button>
+            <div class="navbar-collapse-custom ms-auto flex-grow-0 d-lg-block">
+                <ul class="navbar-nav align-items-lg-center nav-links gap-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="cart.html" class="position-relative text-dark fs-5"><i
+                                class="fa-solid fa-cart-shopping"></i>
+                            <span
+                                class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                style="font-size:0.6rem; display:none;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-3 nav-login-btn"><a href="login.html"
+                            class="btn-custom btn-primary-custom text-white px-4">Login</a></li>
+                    <li class="nav-item ms-lg-3 nav-user-menu d-none">
+                        <div class="dropdown">
+                            <a href="#"
+                                class="d-flex align-items-center gap-2 text-dark text-decoration-none dropdown-toggle"
+                                data-bs-toggle="dropdown">
+                                <img class="nav-user-avatar"
+                                    src="https://ui-avatars.com/api/?name=U&background=10b981&color=fff&size=36"
+                                    alt="Profile"
+                                    style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981;">
+                                <span class="nav-user-name fw-semibold">User</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" id="dashboardLink"><i
+                                            class="fa-solid fa-gauge me-2"></i>Dashboard</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item text-danger" href="#" onclick="VegiHub.logout()"><i
+                                            class="fa-solid fa-sign-out me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="checkout-header text-center fade-in">
+        <div class="container">
+            <h1 class="display-4 fw-bold text-dark mb-2">Checkout</h1>
+            <p class="lead text-secondary">Complete your order details below</p>
+        </div>
+    </section>
+
+    <section class="py-5" style="background: var(--light);">
+        <div class="container">
+            <div class="row g-5">
+                <div class="col-lg-7 animate-on-scroll">
+                    <div class="glass-panel p-4 p-md-5 bg-white mb-4">
+                        <h3 class="section-title-sm"><i class="fa-solid fa-location-dot"></i> Billing & Shipping</h3>
+                        <div class="row g-3">
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-secondary">First Name</label>
+                                <input type="text" id="shipFirstName" class="form-control form-control-custom" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-secondary">Last Name</label>
+                                <input type="text" id="shipLastName" class="form-control form-control-custom" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold text-secondary">Street Address</label>
+                                <input type="text" id="shipAddress" class="form-control form-control-custom"
+                                    placeholder="House number and street name" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-secondary">Town / City</label>
+                                <input type="text" id="shipCity" class="form-control form-control-custom" required>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label fw-semibold text-secondary">Pincode</label>
+                                <input type="text" id="shipPincode" class="form-control form-control-custom"
+                                    pattern="[0-9]{6}" required>
+                            </div>
+                            <div class="col-12">
+                                <label class="form-label fw-semibold text-secondary">Order Notes (Optional)</label>
+                                <textarea id="orderNotes" class="form-control form-control-custom" rows="3"
+                                    placeholder="Notes about your order, e.g. delivery instructions."></textarea>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="glass-panel p-4 p-md-5 bg-white">
+                        <h3 class="section-title-sm"><i class="fa-regular fa-credit-card"></i> Payment Method</h3>
+                        <div id="paymentNotice"
+                            class="alert d-none py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold"></div>
+
+                        <label class="payment-option d-flex align-items-center w-100">
+                            <input type="radio" name="payment" value="cod" checked>
+                            <div class="d-flex align-items-center justify-content-between w-100">
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="check-circle"></span>
+                                    <span class="fw-bold text-dark">Cash on Delivery</span>
+                                </div>
+                                <div class="text-primary fs-4"><i class="fa-solid fa-money-bill-wave"></i></div>
+                            </div>
+                        </label>
+
+                        <label class="payment-option d-flex align-items-center w-100" data-online-payment="1">
+                            <input type="radio" name="payment" value="upi">
+                            <div class="d-flex align-items-center justify-content-between w-100">
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="check-circle"></span>
+                                    <div>
+                                        <span class="fw-bold text-dark">UPI Payment</span>
+                                        <p class="small text-secondary m-0">Google Pay, PhonePe, Paytm</p>
+                                    </div>
+                                </div>
+                                <div class="fs-4" style="color: #5f259f;"><i
+                                        class="fa-solid fa-mobile-screen-button"></i></div>
+                            </div>
+                        </label>
+
+                        <label class="payment-option d-flex align-items-center w-100" data-online-payment="1">
+                            <input type="radio" name="payment" value="razorpay">
+                            <div class="d-flex align-items-center justify-content-between w-100">
+                                <div class="d-flex align-items-center gap-3">
+                                    <span class="check-circle"></span>
+                                    <div>
+                                        <span class="fw-bold text-dark">Card / Netbanking</span>
+                                        <p class="small text-secondary m-0">Powered by Razorpay</p>
+                                    </div>
+                                </div>
+                                <div class="text-primary fs-4">
+                                    <i class="fa-brands fa-cc-visa"></i>
+                                    <i class="fa-brands fa-cc-mastercard ms-1"></i>
+                                </div>
+                            </div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="col-lg-5 animate-on-scroll" style="animation-delay: 0.2s;">
+                    <div class="glass-panel p-4 p-md-5 bg-white position-sticky" style="top: 100px;">
+                        <h4 class="fw-bold mb-4">Your Order</h4>
+
+                        <div class="d-flex justify-content-between mb-3 pb-3 border-bottom text-muted fw-semibold">
+                            <span>Product</span><span>Subtotal</span>
+                        </div>
+
+                        <div id="checkoutItems">
+                            <div class="text-center py-3"><i class="fa-solid fa-spinner fa-spin text-primary"></i></div>
+                        </div>
+
+                        <hr class="border-secondary opacity-25 my-4">
+
+                        <div class="d-flex justify-content-between mb-3 text-secondary">
+                            <span>Subtotal</span>
+                            <span class="fw-semibold text-dark" id="checkoutSubtotal">₹0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-3 text-secondary">
+                            <span>Shipping</span>
+                            <span class="fw-semibold text-dark" id="checkoutShipping">₹0</span>
+                        </div>
+                        <div class="d-flex justify-content-between mb-4 text-secondary">
+                            <span>Tax (5% GST)</span>
+                            <span class="fw-semibold text-dark" id="checkoutTax">₹0</span>
+                        </div>
+
+                        <div class="d-flex justify-content-between p-3 rounded-3 mb-4"
+                            style="background: rgba(16,185,129,0.1);">
+                            <span class="fw-bold fs-5 text-dark">Total</span>
+                            <span class="fw-bold fs-4 text-primary" id="checkoutTotal">₹0</span>
+                        </div>
+
+                        <div id="checkoutAlert"
+                            class="alert d-none py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold"></div>
+
+                        <button id="placeOrderBtn" class="btn-custom btn-primary-custom w-100 py-3 fs-5"
+                            onclick="placeOrder()">
+                            Place Order <i class="fa-solid fa-check ms-2"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <a class="nav-brand text-white mb-3 d-inline-block" href="index.html">
+                        <i class="fa-solid fa-leaf text-primary"></i> Vegi<span class="text-secondary">Hub</span>
+                    </a>
+                    <p class="text-secondary mb-4">Your one-stop destination for the freshest, organic, and locally
+                        sourced vegetables.</p>
+                </div>
+                <div class="col-lg-8 text-end align-self-end">
+                    <span class="text-secondary">&copy; 2026 Vegi Hub. All rights reserved.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let cartData = null;
+        let onlinePaymentsEnabled = false;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await VegiHub.checkSession();
+            if (!VegiHub.currentUser) {
+                window.location.href = 'login.html';
+                return;
+            }
+
+            // Prefill shipping info
+            const u = VegiHub.currentUser;
+            document.getElementById('shipFirstName').value = u.first_name || '';
+            document.getElementById('shipLastName').value = u.last_name || '';
+            document.getElementById('shipAddress').value = u.address || '';
+            document.getElementById('shipPincode').value = u.pincode || '';
+
+            await configurePaymentMethods();
+            loadCheckoutCart();
+        });
+
+        async function configurePaymentMethods() {
+            const paymentConfig = await VegiHub.api('api/payment_config.php');
+            onlinePaymentsEnabled = !!paymentConfig.online_enabled;
+
+            const notice = document.getElementById('paymentNotice');
+            document.querySelectorAll('[data-online-payment="1"] input').forEach(input => {
+                input.disabled = !onlinePaymentsEnabled;
+                if (!onlinePaymentsEnabled) {
+                    input.checked = false;
+                }
+            });
+
+            if (!onlinePaymentsEnabled) {
+                document.querySelector('input[name="payment"][value="cod"]').checked = true;
+                notice.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold bg-warning bg-opacity-10 text-warning';
+                notice.textContent = paymentConfig.message || 'Online payments are temporarily unavailable. Cash on Delivery is still available.';
+                notice.classList.remove('d-none');
+            }
+        }
+
+        async function loadCheckoutCart() {
+            cartData = await VegiHub.api('api/cart.php');
+            if (!cartData.success || cartData.items.length === 0) {
+                VegiHub.showToast('Cart is empty. Redirecting...', 'warning');
+                setTimeout(() => window.location.href = 'shop.html', 1500);
+                return;
+            }
+
+            document.getElementById('checkoutItems').innerHTML = cartData.items.map(item => `
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                    <div class="d-flex gap-3 align-items-center">
+                        <div style="width:50px; height:50px; border-radius:8px; overflow:hidden;">
+                            <img src="${item.image_url}" alt="${item.name}" class="w-100 h-100 object-fit-cover"
+                                 onerror="this.src='https://placehold.co/50x50/f0fdf4/10b981?text=V'">
+                        </div>
+                        <div>
+                            <h6 class="m-0 fw-bold text-dark">${item.name}</h6>
+                            <span class="small text-secondary">x ${item.quantity}</span>
+                        </div>
+                    </div>
+                    <span class="fw-semibold text-dark">₹${item.item_total.toFixed(0)}</span>
+                </div>
+            `).join('');
+
+            document.getElementById('checkoutSubtotal').textContent = '₹' + cartData.subtotal.toFixed(2);
+            document.getElementById('checkoutShipping').textContent = cartData.shipping === 0 ? 'FREE' : '₹' + cartData.shipping.toFixed(2);
+            document.getElementById('checkoutTax').textContent = '₹' + cartData.tax.toFixed(2);
+            document.getElementById('checkoutTotal').textContent = '₹' + cartData.total.toFixed(2);
+        }
+
+        async function placeOrder() {
+            const paymentMethod = document.querySelector('input[name="payment"]:checked').value;
+            const btn = document.getElementById('placeOrderBtn');
+            const alertEl = document.getElementById('checkoutAlert');
+
+            const shippingAddress = document.getElementById('shipAddress').value;
+            const shippingCity = document.getElementById('shipCity').value;
+            const shippingPincode = document.getElementById('shipPincode').value;
+            const orderNotes = document.getElementById('orderNotes').value;
+
+            if (!shippingAddress || !shippingCity || !shippingPincode) {
+                alertEl.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold bg-danger bg-opacity-10 text-danger';
+                alertEl.textContent = 'Please fill in all shipping details.';
+                alertEl.classList.remove('d-none');
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Processing...';
+
+            if (paymentMethod === 'cod') {
+                // Cash on Delivery — place order directly
+                const data = await VegiHub.api('api/orders.php', 'POST', {
+                    payment_method: 'cod',
+                    shipping_address: shippingAddress,
+                    shipping_city: shippingCity,
+                    shipping_pincode: shippingPincode,
+                    order_notes: orderNotes
+                });
+
+                if (data.success) {
+                    alertEl.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold bg-success bg-opacity-10 text-success';
+                    alertEl.innerHTML = '<i class="fa-solid fa-circle-check me-2"></i>Order placed! Order #VH-' + data.order_id;
+                    alertEl.classList.remove('d-none');
+                    VegiHub.showToast('🎉 Order placed successfully!', 'success');
+                    setTimeout(() => window.location.href = 'buyer_dashboard.html', 2500);
+                } else {
+                    showCheckoutError(data.message);
+                    btn.disabled = false;
+                    btn.innerHTML = 'Place Order <i class="fa-solid fa-check ms-2"></i>';
+                }
+
+            } else if (paymentMethod === 'upi' || paymentMethod === 'razorpay') {
+                if (!onlinePaymentsEnabled) {
+                    showCheckoutError('Online payments are unavailable right now. Please use Cash on Delivery.');
+                    btn.disabled = false;
+                    btn.innerHTML = 'Place Order <i class="fa-solid fa-check ms-2"></i>';
+                    return;
+                }
+                // First create the order in DB
+                const orderData = await VegiHub.api('api/orders.php', 'POST', {
+                    payment_method: paymentMethod,
+                    shipping_address: shippingAddress,
+                    shipping_city: shippingCity,
+                    shipping_pincode: shippingPincode,
+                    order_notes: orderNotes
+                });
+
+                if (!orderData.success) {
+                    showCheckoutError(orderData.message);
+                    btn.disabled = false;
+                    btn.innerHTML = 'Place Order <i class="fa-solid fa-check ms-2"></i>';
+                    return;
+                }
+
+                // Create Razorpay payment order
+                const rpData = await VegiHub.api('api/razorpay_order.php', 'POST', { order_id: orderData.order_id });
+
+                if (!rpData.success) {
+                    // If Razorpay fails (e.g. test keys), mark as pending and redirect
+                    alertEl.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold bg-warning bg-opacity-10 text-warning';
+                    alertEl.innerHTML = '<i class="fa-solid fa-triangle-exclamation me-2"></i>Payment gateway unavailable. Order saved as pending. You can pay later from your dashboard.';
+                    alertEl.classList.remove('d-none');
+                    setTimeout(() => window.location.href = 'buyer_dashboard.html', 3000);
+                    return;
+                }
+
+                // Open Razorpay checkout
+                const options = {
+                    key: rpData.key_id,
+                    amount: rpData.amount,
+                    currency: rpData.currency,
+                    name: 'VegiHub',
+                    description: 'Fresh Vegetables Order',
+                    order_id: rpData.razorpay_order_id,
+                    prefill: rpData.prefill,
+                    theme: { color: '#10b981' },
+                    method: paymentMethod === 'upi' ? { upi: true, card: false, netbanking: false, wallet: false } : {},
+                    handler: async function (response) {
+                        // Verify payment
+                        const verifyData = await VegiHub.api('api/razorpay_verify.php', 'POST', {
+                            razorpay_order_id: response.razorpay_order_id,
+                            razorpay_payment_id: response.razorpay_payment_id,
+                            razorpay_signature: response.razorpay_signature,
+                            order_id: orderData.order_id
+                        });
+
+                        if (verifyData.success) {
+                            VegiHub.showToast('🎉 Payment successful! Order confirmed.', 'success');
+                            setTimeout(() => window.location.href = 'buyer_dashboard.html', 2000);
+                        } else {
+                            showCheckoutError('Payment verification failed. Contact support.');
+                        }
+                    },
+                    modal: {
+                        ondismiss: function () {
+                            btn.disabled = false;
+                            btn.innerHTML = 'Place Order <i class="fa-solid fa-check ms-2"></i>';
+                            VegiHub.showToast('Payment cancelled. Your order is saved as pending.', 'warning');
+                        }
+                    }
+                };
+
+                const rzp = new Razorpay(options);
+                rzp.open();
+            }
+        }
+
+        function showCheckoutError(msg) {
+            const alertEl = document.getElementById('checkoutAlert');
+            alertEl.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold bg-danger bg-opacity-10 text-danger';
+            alertEl.innerHTML = '<i class="fa-solid fa-circle-exclamation me-2"></i>' + msg;
+            alertEl.classList.remove('d-none');
+        }
+    </script>
+</body>
+
+</html>

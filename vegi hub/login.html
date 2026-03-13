@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login | Vegi Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05));
+        }
+
+        .auth-bg-shape {
+            position: absolute;
+            width: 50vw;
+            height: 50vw;
+            background: rgba(16, 185, 129, 0.1);
+            border-radius: 50%;
+            top: -20vh;
+            left: -20vw;
+            z-index: -1;
+            animation: bounceShape 10s infinite alternate ease-in-out;
+        }
+
+        .auth-bg-shape-2 {
+            position: absolute;
+            width: 40vw;
+            height: 40vw;
+            background: rgba(245, 158, 11, 0.1);
+            border-radius: 50%;
+            bottom: -10vh;
+            right: -10vw;
+            z-index: -1;
+            animation: bounceShape 12s infinite alternate-reverse ease-in-out;
+        }
+
+        @keyframes bounceShape {
+            from {
+                transform: translateY(0) scale(1);
+            }
+
+            to {
+                transform: translateY(30px) scale(1.05);
+            }
+        }
+
+        .auth-card {
+            max-width: 450px;
+            width: 100%;
+            padding: 3rem 2rem;
+        }
+
+        .reset-panel {
+            display: none;
+        }
+
+        .reset-panel.active {
+            display: block;
+        }
+
+        .login-panel.hidden {
+            display: none;
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-container">
+        <div class="auth-bg-shape"></div>
+        <div class="auth-bg-shape-2"></div>
+
+        <div class="glass-panel auth-card fade-in">
+            <div class="text-center mb-4">
+                <a class="nav-brand justify-content-center mb-3" href="index.html">
+                    <i class="fa-solid fa-leaf"></i> Vegi<span>Hub</span>
+                </a>
+                <h3 class="fw-bold" id="formTitle">Welcome Back</h3>
+                <p class="text-secondary" id="formSubtitle">Login to your account to continue</p>
+            </div>
+
+            <!-- Login Form -->
+            <form id="loginForm" class="login-panel">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-dark">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i
+                                class="fa-regular fa-envelope"></i></span>
+                        <input type="email" name="email" class="form-control form-control-custom border-start-0 ps-0"
+                            placeholder="hello@gmail.com" required>
+                    </div>
+                </div>
+
+                <div class="mb-4">
+                    <div class="d-flex justify-content-between align-items-center mb-1">
+                        <label class="form-label fw-semibold text-dark m-0">Password</label>
+                        <a href="#" class="text-primary text-decoration-none small fw-medium" id="forgotLink">Forgot
+                            Password?</a>
+                    </div>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i
+                                class="fa-solid fa-lock"></i></span>
+                        <input type="password" name="password"
+                            class="form-control form-control-custom border-start-0 ps-0" placeholder="••••••••"
+                            required>
+                        <span class="input-group-text bg-white border-start-0 text-muted cursor-pointer" id="togglePwd"
+                            style="cursor:pointer;">
+                            <i class="fa-regular fa-eye"></i>
+                        </span>
+                    </div>
+                </div>
+
+                <div id="loginAlert" class="alert d-none py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold"></div>
+
+                <button type="submit" id="loginBtn" class="btn-custom btn-primary-custom w-100 mb-4">Login to
+                    Account</button>
+
+                <div class="text-center">
+                    <p class="text-secondary mb-0">Don't have an account? <a href="register.html"
+                            class="text-primary fw-bold text-decoration-none">Sign Up</a></p>
+                </div>
+            </form>
+
+            <!-- Forgot Password Form - Step 1: Enter Email -->
+            <form id="forgotForm" class="reset-panel">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-dark">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i
+                                class="fa-regular fa-envelope"></i></span>
+                        <input type="email" name="reset_email"
+                            class="form-control form-control-custom border-start-0 ps-0" placeholder="hello@gmail.com"
+                            required>
+                    </div>
+                </div>
+
+                <div id="resetAlert" class="alert d-none py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold"></div>
+
+                <button type="submit" id="resetBtn" class="btn-custom btn-primary-custom w-100 mb-3">Send Reset
+                    Code</button>
+
+                <div class="text-center">
+                    <a href="#" class="text-primary fw-bold text-decoration-none" id="backToLogin">← Back to Login</a>
+                </div>
+            </form>
+
+            <!-- Reset Password Form - Step 2: Enter Code + New Password -->
+            <form id="newPwdForm" class="reset-panel">
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-dark">Reset Code</label>
+                    <input type="text" name="reset_code"
+                        class="form-control form-control-custom text-center fw-bold fs-4" placeholder="● ● ● ● ● ●"
+                        required maxlength="6" pattern="[0-9]{6}" style="letter-spacing: 8px;">
+                    <small class="text-secondary">Enter the 6-digit code sent to your email</small>
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-dark">New Password</label>
+                    <input type="password" name="new_password" class="form-control form-control-custom"
+                        placeholder="Enter new password" required minlength="6">
+                </div>
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-dark">Confirm Password</label>
+                    <input type="password" name="confirm_password" class="form-control form-control-custom"
+                        placeholder="Confirm new password" required minlength="6">
+                </div>
+
+                <div id="newPwdAlert" class="alert d-none py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold"></div>
+
+                <button type="submit" id="newPwdBtn" class="btn-custom btn-primary-custom w-100 mb-3">Reset
+                    Password</button>
+
+                <div class="text-center">
+                    <a href="#" class="text-primary fw-bold text-decoration-none" id="backToForgot">← Resend Code</a>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script>
+        let resetEmail = ''; // Store email between steps
+
+        // Toggle password visibility
+        document.getElementById('togglePwd').addEventListener('click', function () {
+            const pwdInput = document.querySelector('input[name="password"]');
+            const icon = this.querySelector('i');
+            if (pwdInput.type === 'password') {
+                pwdInput.type = 'text';
+                icon.classList.replace('fa-eye', 'fa-eye-slash');
+            } else {
+                pwdInput.type = 'password';
+                icon.classList.replace('fa-eye-slash', 'fa-eye');
+            }
+        });
+
+        // Show forgot password form
+        document.getElementById('forgotLink').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('loginForm').classList.add('hidden');
+            document.getElementById('forgotForm').classList.add('active');
+            document.getElementById('formTitle').textContent = 'Forgot Password?';
+            document.getElementById('formSubtitle').textContent = 'Enter your email to receive a reset code';
+        });
+
+        // Back to login
+        document.getElementById('backToLogin').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('loginForm').classList.remove('hidden');
+            document.getElementById('forgotForm').classList.remove('active');
+            document.getElementById('formTitle').textContent = 'Welcome Back';
+            document.getElementById('formSubtitle').textContent = 'Login to your account to continue';
+        });
+
+        // Back to forgot (resend code)
+        document.getElementById('backToForgot').addEventListener('click', (e) => {
+            e.preventDefault();
+            document.getElementById('newPwdForm').classList.remove('active');
+            document.getElementById('forgotForm').classList.add('active');
+            document.getElementById('formTitle').textContent = 'Forgot Password?';
+            document.getElementById('formSubtitle').textContent = 'Enter your email to receive a reset code';
+        });
+
+        function showAlert(id, msg, type) {
+            const el = document.getElementById(id);
+            el.className = `alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold bg-${type} bg-opacity-10 text-${type}`;
+            el.innerHTML = msg;
+            el.classList.remove('d-none');
+        }
+
+        // Login form
+        document.getElementById('loginForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('loginBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Logging in...';
+
+            const formData = new FormData(e.target);
+            const data = { email: formData.get('email'), password: formData.get('password') };
+
+            try {
+                const res = await fetch('api/login.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+
+                if (result.success) {
+                    showAlert('loginAlert', '<i class="fa-solid fa-circle-check me-2"></i>Login successful! Redirecting...', 'success');
+                    setTimeout(() => window.location.href = result.redirect, 1000);
+                } else {
+                    showAlert('loginAlert', '<i class="fa-solid fa-circle-exclamation me-2"></i>' + result.message, 'danger');
+                    if (result.redirect) {
+                        setTimeout(() => window.location.href = result.redirect, 2000);
+                    }
+                    btn.disabled = false;
+                    btn.innerHTML = 'Login to Account';
+                }
+            } catch {
+                showAlert('loginAlert', '<i class="fa-solid fa-circle-exclamation me-2"></i>Something went wrong. Please try again.', 'danger');
+                btn.disabled = false;
+                btn.innerHTML = 'Login to Account';
+            }
+        });
+
+        // Step 1: Send reset code
+        document.getElementById('forgotForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('resetBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Sending...';
+
+            resetEmail = new FormData(e.target).get('reset_email');
+
+            try {
+                const res = await fetch('api/forgot_password.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: resetEmail })
+                });
+                const result = await res.json();
+
+                showAlert('resetAlert', '<i class="fa-solid fa-circle-check me-2"></i>' + result.message, 'success');
+
+                // Move to step 2 after a brief delay
+                setTimeout(() => {
+                    document.getElementById('forgotForm').classList.remove('active');
+                    document.getElementById('newPwdForm').classList.add('active');
+                    document.getElementById('formTitle').textContent = 'Enter Reset Code';
+                    document.getElementById('formSubtitle').textContent = 'Check your email for the 6-digit code';
+                }, 1500);
+            } catch {
+                showAlert('resetAlert', 'Something went wrong.', 'danger');
+            }
+            btn.disabled = false;
+            btn.innerHTML = 'Send Reset Code';
+        });
+
+        // Step 2: Reset password with code
+        document.getElementById('newPwdForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const formData = new FormData(e.target);
+            const code = formData.get('reset_code');
+            const newPwd = formData.get('new_password');
+            const confirmPwd = formData.get('confirm_password');
+
+            if (newPwd !== confirmPwd) {
+                showAlert('newPwdAlert', 'Passwords do not match.', 'danger');
+                return;
+            }
+
+            const btn = document.getElementById('newPwdBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Resetting...';
+
+            try {
+                const res = await fetch('api/forgot_password.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: resetEmail, reset_code: code, new_password: newPwd })
+                });
+                const result = await res.json();
+                if (result.success) {
+                    showAlert('newPwdAlert', '<i class="fa-solid fa-circle-check me-2"></i>' + result.message, 'success');
+                    setTimeout(() => window.location.href = 'login.html', 2000);
+                } else {
+                    showAlert('newPwdAlert', result.message, 'danger');
+                }
+            } catch {
+                showAlert('newPwdAlert', 'Something went wrong.', 'danger');
+            }
+            btn.disabled = false;
+            btn.innerHTML = 'Reset Password';
+        });
+    </script>
+</body>
+
+</html>

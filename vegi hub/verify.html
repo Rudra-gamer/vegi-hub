@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Verify Email | Vegi Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05));
+        }
+
+        .auth-card {
+            max-width: 480px;
+            width: 100%;
+            padding: 3rem 2rem;
+        }
+
+        #verifyTarget {
+            word-break: break-word;
+        }
+
+        .code-inputs {
+            display: flex;
+            gap: 0.75rem;
+            justify-content: center;
+            margin: 2rem 0;
+            width: 100%;
+        }
+
+        .code-inputs input {
+            flex: 1 1 0;
+            width: 52px;
+            height: 58px;
+            min-width: 0;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 700;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            transition: var(--transition);
+            outline: none;
+        }
+
+        .code-inputs input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+        }
+
+        @media (max-width: 576px) {
+            .auth-container {
+                padding: 1rem 0.875rem;
+                align-items: flex-start;
+            }
+
+            .auth-card {
+                padding: 2rem 1rem;
+                margin-top: 1rem;
+            }
+
+            .code-inputs {
+                gap: 0.45rem;
+                margin: 1.5rem 0;
+            }
+
+            .code-inputs input {
+                width: auto;
+                height: 52px;
+                font-size: 1.25rem;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .auth-card {
+                padding: 1.75rem 0.875rem;
+            }
+
+            .code-inputs {
+                gap: 0.35rem;
+            }
+
+            .code-inputs input {
+                height: 48px;
+                font-size: 1.1rem;
+                border-radius: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="auth-container">
+        <div class="glass-panel auth-card fade-in">
+            <div class="text-center mb-4">
+                <a class="nav-brand justify-content-center mb-3" href="index.html">
+                    <i class="fa-solid fa-leaf"></i> Vegi<span>Hub</span>
+                </a>
+                <div
+                    style="width: 80px; height: 80px; border-radius: 50%; background: rgba(16,185,129,0.1); display: inline-flex; align-items: center; justify-content: center; margin: 1rem auto;">
+                    <i class="fa-solid fa-envelope-circle-check text-primary" style="font-size: 2rem;"></i>
+                </div>
+                <h3 class="fw-bold mt-3">Verify Your Email</h3>
+                <p class="text-secondary">We've sent a 6-digit code to your email</p>
+                <p class="fw-semibold text-dark" id="verifyTarget"></p>
+            </div>
+
+            <div id="verifyForm">
+                <div class="code-inputs" id="codeInputs">
+                    <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+                    <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+                    <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+                    <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+                    <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+                    <input type="text" maxlength="1" inputmode="numeric" pattern="[0-9]" autocomplete="off">
+                </div>
+
+                <div id="verifyAlert"
+                    class="alert d-none py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold text-center"></div>
+
+                <button id="verifyBtn" class="btn-custom btn-primary-custom w-100 mb-3" onclick="verifyCode()">
+                    Verify Email
+                </button>
+
+                <div class="text-center">
+                    <p class="text-secondary small mb-0">Didn't receive the code?
+                        <a href="#" class="text-primary fw-bold text-decoration-none"
+                            onclick="resendCode(event)">Resend</a>
+                    </p>
+                </div>
+            </div>
+
+            <div id="successView" class="d-none text-center">
+                <div
+                    style="width: 80px; height: 80px; border-radius: 50%; background: rgba(16,185,129,0.1); display: inline-flex; align-items: center; justify-content: center; margin: 1rem auto;">
+                    <i class="fa-solid fa-check text-primary" style="font-size: 2.5rem;"></i>
+                </div>
+                <h4 class="fw-bold mt-3 text-primary">Email Verified!</h4>
+                <p class="text-secondary mb-4">Your account is ready. You can now login.</p>
+                <a href="login.html" class="btn-custom btn-primary-custom w-100">Go to Login</a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const params = new URLSearchParams(window.location.search);
+        const email = params.get('email') || '';
+        const token = params.get('token') || '';
+
+        document.getElementById('verifyTarget').textContent = email;
+
+        // Auto-verify if token is in URL
+        if (token) {
+            fetch('api/verify.php?token=' + encodeURIComponent(token))
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById('verifyForm').classList.add('d-none');
+                        document.getElementById('successView').classList.remove('d-none');
+                    } else {
+                        showAlert(data.message, 'danger');
+                    }
+                });
+        }
+
+        // Code input auto-focus
+        const inputs = document.querySelectorAll('#codeInputs input');
+        inputs.forEach((input, index) => {
+            input.addEventListener('input', (e) => {
+                if (e.target.value && index < inputs.length - 1) {
+                    inputs[index + 1].focus();
+                }
+            });
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Backspace' && !e.target.value && index > 0) {
+                    inputs[index - 1].focus();
+                }
+            });
+            input.addEventListener('paste', (e) => {
+                e.preventDefault();
+                const pastedData = e.clipboardData.getData('text').trim();
+                if (/^\d{6}$/.test(pastedData)) {
+                    pastedData.split('').forEach((char, i) => {
+                        if (inputs[i]) inputs[i].value = char;
+                    });
+                    inputs[5].focus();
+                }
+            });
+        });
+
+        function verifyCode() {
+            const code = Array.from(inputs).map(i => i.value).join('');
+            if (code.length !== 6) {
+                showAlert('Please enter the complete 6-digit code.', 'danger');
+                return;
+            }
+
+            const btn = document.getElementById('verifyBtn');
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Verifying...';
+
+            fetch('api/verify.php', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ email: email, code: code })
+            })
+                .then(r => r.json())
+                .then(data => {
+                    if (data.success) {
+                        document.getElementById('verifyForm').classList.add('d-none');
+                        document.getElementById('successView').classList.remove('d-none');
+                    } else {
+                        showAlert(data.message, 'danger');
+                        btn.disabled = false;
+                        btn.innerHTML = 'Verify Email';
+                    }
+                })
+                .catch(() => {
+                    showAlert('Something went wrong. Please try again.', 'danger');
+                    btn.disabled = false;
+                    btn.innerHTML = 'Verify Email';
+                });
+        }
+
+        async function resendCode(e) {
+            e.preventDefault();
+            if (!email) {
+                showAlert('Email is missing. Please register again.', 'danger');
+                return;
+            }
+
+            const link = e.currentTarget;
+            const originalText = link.textContent;
+            if (link.dataset.loading === '1') return;
+            link.dataset.loading = '1';
+            link.textContent = 'Sending...';
+
+            try {
+                const res = await fetch('api/verify.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email: email, resend: true })
+                });
+                const data = await res.json();
+                showAlert(data.message || 'Verification code sent.', data.success ? 'success' : 'danger');
+            } catch {
+                showAlert('Failed to resend verification code. Try again.', 'danger');
+            } finally {
+                link.dataset.loading = '0';
+                link.textContent = originalText;
+            }
+        }
+
+        function showAlert(msg, type) {
+            const alert = document.getElementById('verifyAlert');
+            alert.className = `alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold text-center bg-${type} bg-opacity-10 text-${type}`;
+            alert.textContent = msg;
+            alert.classList.remove('d-none');
+        }
+    </script>
+</body>
+
+</html>

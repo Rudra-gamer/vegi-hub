@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Shop | Vegi Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .shop-header {
+            padding: 8rem 0 4rem;
+            background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(245, 158, 11, 0.05));
+        }
+
+        .filter-section .form-check-input:checked {
+            background-color: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .custom-checkbox .form-check-label {
+            cursor: pointer;
+            padding-left: 0.5rem;
+            color: var(--gray-800);
+            transition: var(--transition);
+        }
+
+        .custom-checkbox:hover .form-check-label {
+            color: var(--primary);
+        }
+
+        .price-range {
+            width: 100%;
+            accent-color: var(--primary);
+        }
+
+        .product-card {
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+        }
+
+        .product-card img {
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px 12px 0 0;
+        }
+
+        .distance-badge {
+            font-size: 0.7rem;
+            background: rgba(59, 130, 246, 0.1);
+            color: #3b82f6;
+            padding: 3px 8px;
+            border-radius: 20px;
+        }
+
+        .ai-search-input {
+            border: 2px solid var(--primary);
+            border-radius: 50px;
+            padding: 12px 24px;
+            font-size: 1rem;
+        }
+
+        .ai-search-input:focus {
+            box-shadow: 0 0 0 4px rgba(16, 185, 129, 0.15);
+            outline: none;
+        }
+
+        .location-banner {
+            background: linear-gradient(135deg, #3b82f6, #1d4ed8);
+            color: white;
+            padding: 10px 20px;
+            border-radius: 12px;
+            margin-bottom: 1.5rem;
+        }
+
+        .skeleton {
+            background: linear-gradient(90deg, #f0f0f0 25%, #e0e0e0 50%, #f0f0f0 75%);
+            background-size: 200% 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: 8px;
+        }
+
+        @keyframes shimmer {
+            0% {
+                background-position: 200% 0;
+            }
+
+            100% {
+                background-position: -200% 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand nav-brand" href="index.html"><i class="fa-solid fa-leaf"></i>
+                Vegi<span>Hub</span></a>
+            <button class="navbar-toggler border-0 shadow-none" type="button"><i
+                    class="fa-solid fa-bars fs-3 text-dark"></i></button>
+            <div class="navbar-collapse-custom ms-auto flex-grow-0 d-lg-block">
+                <ul class="navbar-nav align-items-lg-center nav-links gap-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="contact.html">Contact</a></li>
+                    <li class="nav-item ms-lg-3">
+                        <a href="cart.html" class="position-relative text-dark fs-5">
+                            <i class="fa-solid fa-cart-shopping"></i>
+                            <span
+                                class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                                style="font-size: 0.6rem; display: none;">0</span>
+                        </a>
+                    </li>
+                    <li class="nav-item ms-lg-3 nav-login-btn">
+                        <a href="login.html" class="btn-custom btn-primary-custom text-white px-4">Login</a>
+                    </li>
+                    <li class="nav-item ms-lg-3 nav-user-menu d-none">
+                        <div class="dropdown">
+                            <a href="#"
+                                class="d-flex align-items-center gap-2 text-dark text-decoration-none dropdown-toggle"
+                                data-bs-toggle="dropdown">
+                                <img class="nav-user-avatar"
+                                    src="https://ui-avatars.com/api/?name=U&background=10b981&color=fff&size=36"
+                                    alt="Profile"
+                                    style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981;">
+                                <span class="nav-user-name fw-semibold">User</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" id="dashboardLink"><i
+                                            class="fa-solid fa-gauge me-2"></i>Dashboard</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item text-danger" href="#" onclick="VegiHub.logout()"><i
+                                            class="fa-solid fa-sign-out me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section class="shop-header text-center fade-in">
+        <div class="container">
+            <h1 class="display-4 fw-bold text-dark mb-2">Fresh Vegetables</h1>
+            <p class="lead text-secondary mb-4">Farm-fresh produce delivered to your doorstep</p>
+            <div class="row justify-content-center">
+                <div class="col-lg-6">
+                    <div class="input-group">
+                        <input type="text" id="aiSearchInput" class="form-control ai-search-input"
+                            placeholder="🔍 Search veggies or ask AI (e.g. 'vegetables for salad')...">
+                        <button class="btn btn-primary px-4"
+                            style="border-radius: 0 50px 50px 0; background: var(--primary); border-color: var(--primary);"
+                            onclick="performSearch()">
+                            <i class="fa-solid fa-magnifying-glass"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5" style="background: var(--light);">
+        <div class="container">
+            <div id="locationBanner" class="location-banner d-none">
+                <i class="fa-solid fa-location-dot me-2"></i>
+                <span id="locationText">Showing nearest vendors based on your location</span>
+                <button class="btn btn-sm btn-light ms-3" onclick="clearLocationFilter()">Clear</button>
+            </div>
+
+            <div class="row g-4">
+                <!-- Filters Sidebar -->
+                <div class="col-lg-3 animate-on-scroll">
+                    <div class="glass-panel bg-white p-4">
+                        <h5 class="fw-bold mb-4 text-dark"><i class="fa-solid fa-filter text-primary me-2"></i>Filters
+                        </h5>
+
+                        <!-- Location Filter -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold text-dark mb-3">📍 Location</h6>
+                            <button class="btn btn-outline-primary w-100 rounded-pill" id="locationBtn"
+                                onclick="enableLocationFilter()">
+                                <i class="fa-solid fa-location-crosshairs me-2"></i>Use My Location
+                            </button>
+                        </div>
+
+                        <hr class="my-3 opacity-25">
+
+                        <!-- Sort -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold text-dark mb-3">Sort By</h6>
+                            <select id="sortSelect" class="form-select form-select-sm" onchange="loadProducts()">
+                                <option value="nearest">Nearest Vendor</option>
+                                <option value="price_low">Price: Low to High</option>
+                                <option value="price_high">Price: High to Low</option>
+                                <option value="name">Name (A-Z)</option>
+                                <option value="newest">Newest First</option>
+                            </select>
+                        </div>
+
+                        <hr class="my-3 opacity-25">
+
+                        <!-- Categories -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold text-dark mb-3">Categories</h6>
+                            <div id="categoryFilters"></div>
+                        </div>
+
+                        <hr class="my-3 opacity-25">
+
+                        <!-- Price Range -->
+                        <div class="mb-4">
+                            <h6 class="fw-bold text-dark mb-3">Price Range</h6>
+                            <input type="range" class="price-range" min="0" max="200" value="200" id="priceRange"
+                                oninput="updatePriceLabel(this.value)">
+                            <div class="d-flex justify-content-between small text-secondary mt-1">
+                                <span>₹0</span>
+                                <span id="priceLabel">₹200</span>
+                            </div>
+                        </div>
+
+                        <hr class="my-3 opacity-25">
+
+                        <!-- Organic -->
+                        <div class="mb-4">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" id="organicFilter"
+                                    onchange="loadProducts()">
+                                <label class="form-check-label fw-semibold" for="organicFilter">🌿 Organic Only</label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-outline-dark w-100 rounded-pill btn-sm" onclick="resetFilters()">
+                            <i class="fa-solid fa-rotate-left me-2"></i>Reset Filters
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Product Grid -->
+                <div class="col-lg-9">
+                    <div class="d-flex justify-content-between align-items-center mb-4">
+                        <p class="text-secondary m-0"><span id="productCount">0</span> products found</p>
+                    </div>
+                    <div class="row g-4" id="productGrid">
+                        <!-- Loading skeletons -->
+                        <div class="col-md-4">
+                            <div class="skeleton" style="height: 350px;"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="skeleton" style="height: 350px;"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <div class="skeleton" style="height: 350px;"></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row gy-4">
+                <div class="col-lg-4">
+                    <a class="nav-brand text-white mb-3 d-inline-block" href="index.html">
+                        <i class="fa-solid fa-leaf text-primary"></i> Vegi<span class="text-secondary">Hub</span>
+                    </a>
+                    <p class="text-secondary mb-4">Your one-stop destination for the freshest, organic, and locally
+                        sourced vegetables.</p>
+                </div>
+                <div class="col-lg-8 text-end align-self-end">
+                    <span class="text-secondary">&copy; 2026 Vegi Hub. All rights reserved.</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        let currentCategory = '';
+        let useLocation = false;
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            await VegiHub.checkSession();
+
+            // Set dashboard link based on role
+            if (VegiHub.currentUser) {
+                const roles = { admin: 'admin_dashboard.html', seller: 'seller_dashboard.html', buyer: 'buyer_dashboard.html' };
+                const link = document.getElementById('dashboardLink');
+                if (link) link.href = roles[VegiHub.currentUser.role] || 'index.html';
+            }
+
+            loadProducts();
+
+            // AI search on Enter
+            document.getElementById('aiSearchInput').addEventListener('keypress', (e) => {
+                if (e.key === 'Enter') performSearch();
+            });
+        });
+
+        async function loadProducts() {
+            const grid = document.getElementById('productGrid');
+            const sort = document.getElementById('sortSelect').value;
+            const maxPrice = document.getElementById('priceRange').value;
+            const organic = document.getElementById('organicFilter').checked ? '1' : '';
+            const search = document.getElementById('aiSearchInput').value.trim();
+
+            let url = `api/shop.php?sort=${sort}&max_price=${maxPrice}`;
+            if (currentCategory) url += `&category=${encodeURIComponent(currentCategory)}`;
+            if (organic) url += `&organic=1`;
+            if (search) url += `&search=${encodeURIComponent(search)}`;
+
+            if (useLocation && VegiHub.userLocation) {
+                url += `&lat=${VegiHub.userLocation.lat}&lng=${VegiHub.userLocation.lng}&radius=100`;
+            }
+
+            const data = await VegiHub.api(url);
+
+            if (data.success) {
+                renderProducts(data.products);
+                renderCategories(data.categories);
+                document.getElementById('productCount').textContent = data.total;
+
+                if (data.location_used) {
+                    document.getElementById('locationBanner').classList.remove('d-none');
+                }
+            } else {
+                grid.innerHTML = '<div class="col-12 text-center py-5"><i class="fa-solid fa-box-open fs-1 text-secondary mb-3"></i><p class="text-secondary">No products found.</p></div>';
+            }
+        }
+
+        function renderProducts(products) {
+            const grid = document.getElementById('productGrid');
+            if (!products || products.length === 0) {
+                grid.innerHTML = '<div class="col-12 text-center py-5"><i class="fa-solid fa-seedling fs-1 text-secondary mb-3"></i><h5 class="text-secondary">No vegetables found</h5><p class="text-secondary">Try adjusting your filters or search term.</p></div>';
+                return;
+            }
+
+            grid.innerHTML = products.map(p => `
+                <div class="col-md-4 col-sm-6">
+                    <div class="glass-panel product-card bg-white p-0 h-100" onclick="window.location='product.html?id=${p.id}'">
+                        <div style="position: relative;">
+                            <img src="${p.image_url}" alt="${p.name}" class="w-100" onerror="this.src='https://placehold.co/400x200/f0fdf4/10b981?text=${encodeURIComponent(p.name)}'">
+                            ${p.is_organic ? '<span class="badge bg-success position-absolute top-0 end-0 m-2 rounded-pill px-3">🌿 Organic</span>' : ''}
+                            ${p.distance_km !== null ? `<span class="distance-badge position-absolute bottom-0 start-0 m-2"><i class="fa-solid fa-location-dot me-1"></i>${p.distance_km} km</span>` : ''}
+                        </div>
+                        <div class="p-3">
+                            <span class="badge bg-light text-secondary border mb-2">${p.category || 'Vegetable'}</span>
+                            <h6 class="fw-bold text-dark mb-1">${p.name}</h6>
+                            <p class="small text-secondary mb-2" style="display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;">${p.description || ''}</p>
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold text-primary fs-5">₹${parseFloat(p.price).toFixed(0)}<span class="small text-secondary fw-normal">/${p.unit}</span></span>
+                                <button class="btn btn-sm btn-outline-primary rounded-pill px-3" onclick="event.stopPropagation(); VegiHub.addToCart(${p.id})">
+                                    <i class="fa-solid fa-cart-plus me-1"></i>Add
+                                </button>
+                            </div>
+                            ${p.seller_first_name ? `<p class="small text-secondary mt-2 mb-0"><i class="fa-solid fa-store me-1"></i>${p.seller_first_name} ${p.seller_last_name} · ${p.seller_address || ''}</p>` : ''}
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderCategories(categories) {
+            const container = document.getElementById('categoryFilters');
+            if (!categories) return;
+            container.innerHTML = `
+                <div class="form-check custom-checkbox mb-2">
+                    <input class="form-check-input" type="radio" name="category" id="catAll" value="" ${!currentCategory ? 'checked' : ''} onchange="currentCategory=''; loadProducts()">
+                    <label class="form-check-label" for="catAll">All Categories</label>
+                </div>
+            ` + categories.map((cat, i) => `
+                <div class="form-check custom-checkbox mb-2">
+                    <input class="form-check-input" type="radio" name="category" id="cat${i}" value="${cat}" ${currentCategory === cat ? 'checked' : ''} onchange="currentCategory='${cat}'; loadProducts()">
+                    <label class="form-check-label" for="cat${i}">${cat}</label>
+                </div>
+            `).join('');
+        }
+
+        async function performSearch() {
+            const query = document.getElementById('aiSearchInput').value.trim();
+            if (!query) { loadProducts(); return; }
+
+            const grid = document.getElementById('productGrid');
+            grid.innerHTML = '<div class="col-12 text-center py-5"><i class="fa-solid fa-robot fa-beat-fade fs-1 text-primary mb-3"></i><p class="text-secondary">AI is searching for you...</p></div>';
+
+            const data = await VegiHub.api('api/ai_search.php', 'POST', { query });
+
+            if (data.success && data.products.length > 0) {
+                renderProducts(data.products);
+                document.getElementById('productCount').textContent = data.products.length;
+                if (data.ai_used) {
+                    VegiHub.showToast('🤖 AI found ' + data.products.length + ' matching products!', 'info');
+                } else if (data.error) {
+                    VegiHub.showToast('AI search is unavailable. Showing regular search results instead.', 'warning');
+                }
+            } else {
+                // Fallback to regular search
+                loadProducts();
+            }
+        }
+
+        async function enableLocationFilter() {
+            const btn = document.getElementById('locationBtn');
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Getting location...';
+            btn.disabled = true;
+
+            const loc = await VegiHub.getUserLocation();
+            if (loc) {
+                useLocation = true;
+                btn.innerHTML = '<i class="fa-solid fa-check me-2"></i>Location Active';
+                btn.className = 'btn btn-primary w-100 rounded-pill';
+                loadProducts();
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-location-crosshairs me-2"></i>Location Denied';
+                btn.disabled = false;
+                VegiHub.showToast('Location access denied. Please enable location in your browser.', 'warning');
+            }
+        }
+
+        function clearLocationFilter() {
+            useLocation = false;
+            document.getElementById('locationBanner').classList.add('d-none');
+            const btn = document.getElementById('locationBtn');
+            btn.innerHTML = '<i class="fa-solid fa-location-crosshairs me-2"></i>Use My Location';
+            btn.className = 'btn btn-outline-primary w-100 rounded-pill';
+            btn.disabled = false;
+            loadProducts();
+        }
+
+        function updatePriceLabel(val) {
+            document.getElementById('priceLabel').textContent = '₹' + val;
+            loadProducts();
+        }
+
+        function resetFilters() {
+            currentCategory = '';
+            useLocation = false;
+            document.getElementById('priceRange').value = 200;
+            document.getElementById('priceLabel').textContent = '₹200';
+            document.getElementById('organicFilter').checked = false;
+            document.getElementById('sortSelect').value = 'newest';
+            document.getElementById('aiSearchInput').value = '';
+            document.getElementById('locationBanner').classList.add('d-none');
+            const btn = document.getElementById('locationBtn');
+            btn.innerHTML = '<i class="fa-solid fa-location-crosshairs me-2"></i>Use My Location';
+            btn.className = 'btn btn-outline-primary w-100 rounded-pill';
+            btn.disabled = false;
+            loadProducts();
+        }
+    </script>
+</body>
+
+</html>

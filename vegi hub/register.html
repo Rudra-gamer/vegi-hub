@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register | Vegi Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <style>
+        .auth-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 3rem 1rem;
+            position: relative;
+            overflow: hidden;
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.05), rgba(16, 185, 129, 0.1));
+        }
+
+        .auth-bg-shape {
+            position: absolute;
+            width: 60vw;
+            height: 60vw;
+            background: rgba(16, 185, 129, 0.08);
+            border-radius: 50%;
+            top: -10vh;
+            right: -20vw;
+            z-index: -1;
+            animation: bounceShape 15s infinite alternate ease-in-out;
+        }
+
+        @keyframes bounceShape {
+            from {
+                transform: translateY(0) scale(1);
+            }
+
+            to {
+                transform: translateY(-40px) scale(1.05);
+            }
+        }
+
+        .auth-card {
+            max-width: 550px;
+            width: 100%;
+            padding: 3rem 2.5rem;
+        }
+
+        .role-selector {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .role-option {
+            flex: 1;
+            text-align: center;
+            padding: 1rem;
+            border: 2px solid var(--gray-200);
+            border-radius: 12px;
+            cursor: pointer;
+            transition: var(--transition);
+            background: var(--white);
+        }
+
+        .role-option:hover {
+            border-color: var(--primary);
+            background: rgba(16, 185, 129, 0.05);
+        }
+
+        .role-option input[type="radio"] {
+            display: none;
+        }
+
+        .role-option input[type="radio"]:checked+div {
+            color: var(--primary);
+            font-weight: bold;
+        }
+
+        .role-option:has(input[type="radio"]:checked) {
+            border-color: var(--primary);
+            background: rgba(16, 185, 129, 0.1);
+        }
+
+        .photo-preview {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid var(--gray-200);
+            display: block;
+            margin: 0 auto 10px;
+            background: var(--gray-100);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="auth-container">
+        <div class="auth-bg-shape"></div>
+
+        <div class="glass-panel auth-card fade-in">
+            <div class="text-center mb-4">
+                <a class="nav-brand justify-content-center mb-3" href="index.html">
+                    <i class="fa-solid fa-leaf"></i> Vegi<span>Hub</span>
+                </a>
+                <h3 class="fw-bold">Create an Account</h3>
+                <p class="text-secondary">Join Vegi Hub today</p>
+            </div>
+
+            <form id="registerForm">
+                <div class="mb-4">
+                    <label class="form-label fw-semibold text-dark">I am a...</label>
+                    <div class="role-selector">
+                        <label class="role-option">
+                            <input type="radio" name="role" value="buyer" checked>
+                            <div><i class="fa-solid fa-basket-shopping fs-4 mb-2"></i><br>Buyer</div>
+                        </label>
+                        <label class="role-option">
+                            <input type="radio" name="role" value="seller">
+                            <div><i class="fa-solid fa-store fs-4 mb-2"></i><br>Seller</div>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold text-dark">First Name</label>
+                        <input type="text" name="first_name" class="form-control form-control-custom" placeholder="John"
+                            required>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <label class="form-label fw-semibold text-dark">Last Name</label>
+                        <input type="text" name="last_name" class="form-control form-control-custom" placeholder="Doe"
+                            required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-dark">Mobile Number (Indian)</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted">+91</span>
+                        <input type="tel" name="mobile" class="form-control form-control-custom border-start-0 ps-0"
+                            placeholder="9876543210" pattern="[6-9][0-9]{9}" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-dark">Email Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i
+                                class="fa-regular fa-envelope"></i></span>
+                        <input type="email" name="email" class="form-control form-control-custom border-start-0 ps-0"
+                            placeholder="hello@gmail.com" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-dark">Full Address</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i
+                                class="fa-solid fa-location-dot"></i></span>
+                        <input type="text" name="address" class="form-control form-control-custom border-start-0 ps-0"
+                            placeholder="Street, City, State" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-dark">Pincode</label>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i
+                                class="fa-solid fa-map-pin"></i></span>
+                        <input type="text" name="pincode" class="form-control form-control-custom border-start-0 ps-0"
+                            placeholder="123456" pattern="[0-9]{6}" required>
+                    </div>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label fw-semibold text-dark">Profile Photo URL <span
+                            class="text-secondary fw-normal">(Optional)</span></label>
+                    <div class="text-center mb-2">
+                        <img id="photoPreview" class="photo-preview"
+                            src="https://ui-avatars.com/api/?name=U&background=e2e8f0&color=94a3b8&size=80"
+                            alt="Preview">
+                    </div>
+                    <div class="input-group">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i
+                                class="fa-solid fa-camera"></i></span>
+                        <input type="file" name="profile_photo_file" accept="image/*"
+                            class="form-control form-control-custom border-start-0 ps-0" id="photoFileInput">
+                    </div>
+                    <small class="text-secondary">Upload your profile photo (JPG, PNG, max 5MB) — optional</small>
+                </div>
+
+                <div class="mb-4">
+                    <label class="form-label fw-semibold text-dark m-0">Password</label>
+                    <div class="input-group mt-1">
+                        <span class="input-group-text bg-white border-end-0 text-muted"><i
+                                class="fa-solid fa-lock"></i></span>
+                        <input type="password" name="password"
+                            class="form-control form-control-custom border-start-0 ps-0"
+                            placeholder="Create a password (min 6 chars)" required minlength="6">
+                    </div>
+                </div>
+
+                <div id="registerAlert" class="alert d-none py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold"></div>
+
+                <div class="mb-4">
+                    <div class="form-check">
+                        <input class="form-check-input" type="checkbox" id="terms" required>
+                        <label class="form-check-label text-dark small" for="terms">
+                            I agree to the <a href="#" class="text-primary text-decoration-none">Terms of Service</a> &
+                            <a href="#" class="text-primary text-decoration-none">Privacy Policy</a>
+                        </label>
+                    </div>
+                </div>
+
+                <button type="submit" id="registerBtn" class="btn-custom btn-primary-custom w-100 mb-4">Create
+                    Account</button>
+
+                <div class="text-center">
+                    <p class="text-secondary mb-0">Already have an account? <a href="login.html"
+                            class="text-primary fw-bold text-decoration-none">Login</a></p>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        // Profile photo file preview
+        document.getElementById('photoFileInput').addEventListener('change', function () {
+            const preview = document.getElementById('photoPreview');
+            if (this.files && this.files[0]) {
+                const reader = new FileReader();
+                reader.onload = (e) => { preview.src = e.target.result; };
+                reader.readAsDataURL(this.files[0]);
+            } else {
+                preview.src = 'https://ui-avatars.com/api/?name=U&background=e2e8f0&color=94a3b8&size=80';
+            }
+        });
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const btn = document.getElementById('registerBtn');
+            const alertEl = document.getElementById('registerAlert');
+
+            // Gather form data
+            const formData = new FormData(e.target);
+            const data = {};
+            formData.forEach((val, key) => { if (key !== 'profile_photo_file') data[key] = val; });
+
+            // Client-side validation
+            let errors = [];
+            if (!data.email.endsWith('@gmail.com')) {
+                errors.push('Email must be a Gmail address.');
+            }
+            if (!/^[6-9]\d{9}$/.test(data.mobile)) {
+                errors.push('Enter a valid 10-digit Indian mobile number.');
+            }
+            if (!/^[1-9][0-9]{5}$/.test(data.pincode)) {
+                errors.push('Enter a valid 6-digit Indian pincode.');
+            }
+            if (data.password.length < 6) {
+                errors.push('Password must be at least 6 characters.');
+            }
+
+            if (errors.length > 0) {
+                alertEl.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold bg-danger bg-opacity-10 text-danger';
+                alertEl.innerHTML = errors.map(e => '<i class="fa-solid fa-circle-exclamation me-2"></i>' + e).join('<br>');
+                alertEl.classList.remove('d-none');
+                return;
+            }
+
+            // Get geolocation
+            if (navigator.geolocation) {
+                try {
+                    const pos = await new Promise((resolve, reject) => {
+                        navigator.geolocation.getCurrentPosition(resolve, reject, { timeout: 5000 });
+                    });
+                    data.latitude = pos.coords.latitude;
+                    data.longitude = pos.coords.longitude;
+                } catch { }
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Creating Account...';
+
+            try {
+                // Upload profile photo if selected
+                const photoInput = document.getElementById('photoFileInput');
+                if (photoInput.files && photoInput.files[0]) {
+                    const uploadRes = await VegiHub.uploadFile(photoInput, 'profile');
+                    if (uploadRes.success) {
+                        data.profile_photo_url = uploadRes.url;
+                    }
+                }
+
+                const res = await fetch('api/register.php', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    credentials: 'same-origin',
+                    body: JSON.stringify(data)
+                });
+                const result = await res.json();
+
+                if (result.success) {
+                    alertEl.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold bg-success bg-opacity-10 text-success';
+                    alertEl.innerHTML = '<i class="fa-solid fa-circle-check me-2"></i>' + result.message;
+                    alertEl.classList.remove('d-none');
+                    setTimeout(() => window.location.href = result.redirect, 2000);
+                } else {
+                    alertEl.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold bg-danger bg-opacity-10 text-danger';
+                    alertEl.innerHTML = '<i class="fa-solid fa-circle-exclamation me-2"></i>' + result.message;
+                    alertEl.classList.remove('d-none');
+                    btn.disabled = false;
+                    btn.innerHTML = 'Create Account';
+                }
+            } catch (err) {
+                alertEl.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold bg-danger bg-opacity-10 text-danger';
+                alertEl.innerHTML = '<i class="fa-solid fa-circle-exclamation me-2"></i>Network error. Try again.';
+                alertEl.classList.remove('d-none');
+                btn.disabled = false;
+                btn.innerHTML = 'Create Account';
+            }
+        });
+    </script>
+</body>
+
+</html>

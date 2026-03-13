@@ -1,0 +1,276 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Vegi Hub</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-custom">
+        <div class="container">
+            <a class="navbar-brand nav-brand" href="index.html">
+                <i class="fa-solid fa-leaf"></i> Vegi<span>Hub</span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none d-lg-none" type="button" aria-label="Toggle navigation">
+                <i class="fa-solid fa-bars-staggered fs-2 text-dark"></i>
+            </button>
+            <div class="collapse navbar-collapse navbar-collapse-custom d-lg-flex" id="navbarNav">
+                <ul class="navbar-nav mx-auto nav-links gap-2">
+                    <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="shop.html">Shop</a></li>
+                    <li class="nav-item"><a class="nav-link" href="categories.html">Categories</a></li>
+                    <li class="nav-item"><a class="nav-link" href="about.html">About Us</a></li>
+                    <li class="nav-item"><a class="nav-link active" href="contact.html">Contact</a></li>
+                </ul>
+                <div
+                    class="d-flex align-items-center gap-3 mt-3 mt-lg-0 pb-3 pb-lg-0 border-bottom border-lg-0 border-light d-lg-flex justify-content-center">
+                    <a href="cart.html" class="position-relative text-dark fs-5">
+                        <i class="fa-solid fa-cart-shopping"></i>
+                        <span
+                            class="cart-badge position-absolute top-0 start-100 translate-middle badge rounded-pill bg-danger"
+                            style="font-size: 0.6rem; display: none;">0</span>
+                    </a>
+                    <span class="nav-login-btn"><a href="login.html"
+                            class="btn-custom btn-primary-custom text-white px-4">Login</a></span>
+                    <span class="nav-user-menu d-none">
+                        <div class="dropdown">
+                            <a href="#"
+                                class="d-flex align-items-center gap-2 text-dark text-decoration-none dropdown-toggle"
+                                data-bs-toggle="dropdown">
+                                <img class="nav-user-avatar"
+                                    src="https://ui-avatars.com/api/?name=U&background=10b981&color=fff&size=36"
+                                    alt="Profile"
+                                    style="width: 36px; height: 36px; border-radius: 50%; object-fit: cover; border: 2px solid #10b981;">
+                                <span class="nav-user-name fw-semibold">User</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end">
+                                <li><a class="dropdown-item" href="#" id="dashboardLink"><i
+                                            class="fa-solid fa-gauge me-2"></i>Dashboard</a></li>
+                                <li>
+                                    <hr class="dropdown-divider">
+                                </li>
+                                <li><a class="dropdown-item text-danger" href="#" onclick="VegiHub.logout()"><i
+                                            class="fa-solid fa-sign-out me-2"></i>Logout</a></li>
+                            </ul>
+                        </div>
+                    </span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero-section"
+        style="min-height: 40vh; background: linear-gradient(135deg, rgba(16, 185, 129, 0.1), rgba(16, 185, 129, 0.05)), url('https://images.unsplash.com/photo-1596040033229-a9821ebd058d?ixlib=rb-4.0.3&auto=format&fit=crop&w=1500&q=80') center/cover; padding-top: 120px; align-items: flex-start;">
+        <div class="container text-center pt-5 fade-in">
+            <h1 class="display-3 fw-bold text-white mb-3" style="text-shadow: 2px 2px 4px rgba(0,0,0,0.5);">Contact Us
+            </h1>
+            <p class="lead text-white fw-medium" style="text-shadow: 1px 1px 3px rgba(0,0,0,0.8);">Get in touch with the
+                Vegi Hub team</p>
+        </div>
+    </section>
+
+    <section class="py-5 bg-white">
+        <div class="container animate-on-scroll">
+            <div class="row g-4 align-items-stretch">
+                <div class="col-lg-5">
+                    <div class="glass-panel p-5 h-100 shadow-sm rounded-4 bg-white"
+                        style="border: 2px solid var(--gray-100);">
+                        <h3 class="fw-bold mb-4 text-dark">Get In Touch</h3>
+                        <p class="text-secondary mb-5">Have a question regarding your order, or want to register as a
+                            local farmer? Don't hesitate to reach out to our team.</p>
+
+                        <div class="d-flex align-items-start mb-4">
+                            <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle me-4 w-20px d-flex justify-content-center align-items-center"
+                                style="width: 50px; height: 50px;">
+                                <i class="fa-solid fa-location-dot fs-5"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold text-dark mb-1">Our Office</h5>
+                                <p class="text-secondary mb-0">123 Green Market Street<br>New Delhi, IN 110001</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start mb-4">
+                            <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle me-4 w-20px d-flex justify-content-center align-items-center"
+                                style="width: 50px; height: 50px;">
+                                <i class="fa-solid fa-envelope fs-5"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold text-dark mb-1">Email Us</h5>
+                                <p class="text-secondary mb-0">support@vegihub.com<br>info@vegihub.com</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex align-items-start mb-5">
+                            <div class="bg-primary bg-opacity-10 text-primary p-3 rounded-circle me-4 w-20px d-flex justify-content-center align-items-center"
+                                style="width: 50px; height: 50px;">
+                                <i class="fa-solid fa-phone fs-5"></i>
+                            </div>
+                            <div>
+                                <h5 class="fw-bold text-dark mb-1">Call Us</h5>
+                                <p class="text-secondary mb-0">+91 98765 43210<br>Mon-Sat: 9:00 AM - 6:00 PM</p>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-3">
+                            <a href="#" class="social-icon bg-light text-dark shadow-sm"><i
+                                    class="fa-brands fa-facebook-f"></i></a>
+                            <a href="#" class="social-icon bg-light text-dark shadow-sm"><i
+                                    class="fa-brands fa-twitter"></i></a>
+                            <a href="#" class="social-icon bg-light text-dark shadow-sm"><i
+                                    class="fa-brands fa-instagram"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-lg-7">
+                    <div class="glass-panel p-5 h-100 shadow-lg rounded-4 bg-white" style="border: none;">
+                        <h3 class="fw-bold mb-4 text-dark">Send us a Message</h3>
+                        <form id="contactForm" action="index.html">
+                            <div class="row g-3 mb-3">
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold text-dark">Your Name</label>
+                                    <input type="text" name="name" class="form-control form-control-custom bg-light"
+                                        placeholder="John Doe" required>
+                                </div>
+                                <div class="col-md-6">
+                                    <label class="form-label fw-semibold text-dark">Email Address</label>
+                                    <input type="email" name="email" class="form-control form-control-custom bg-light"
+                                        placeholder="john@gmail.com" required>
+                                </div>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label fw-semibold text-dark">Subject</label>
+                                <input type="text" name="subject" class="form-control form-control-custom bg-light"
+                                    placeholder="How can we help you?" required>
+                            </div>
+                            <div class="mb-4">
+                                <label class="form-label fw-semibold text-dark">Message</label>
+                                <textarea name="message" class="form-control form-control-custom bg-light" rows="5"
+                                    placeholder="Write your message here..." required></textarea>
+                            </div>
+
+                            <div id="contactAlert"
+                                class="alert alert-success d-none py-2 px-3 small rounded-3 mb-3 border-0 bg-success bg-opacity-10 text-success fw-semibold">
+                            </div>
+
+                            <button type="submit" class="btn-custom btn-primary-custom w-100 py-3 fs-6">Send Message <i
+                                    class="fa-regular fa-paper-plane ms-2"></i></button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-0">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d224346.48129487978!2d77.06889985!3d28.5272803!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x390cfd5b347eb62d%3A0x52c2b7494e204dce!2sNew%20Delhi%2C%20Delhi!5e0!3m2!1sen!2sin!4v1709476710497!5m2!1sen!2sin"
+            width="100%" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row g-4 mb-5">
+                <div class="col-lg-4 col-md-6 pe-lg-5">
+                    <a class="nav-brand text-white mb-3 d-inline-block" href="index.html">
+                        <i class="fa-solid fa-leaf"></i> Vegi<span class="text-secondary">Hub</span>
+                    </a>
+                    <p class="text-secondary mt-3">Your marketplace for the freshest, organic, and locally-sourced
+                        vegetables delivered straight to your home.</p>
+                    <div class="d-flex gap-3 mt-4">
+                        <a href="#" class="social-icon"><i class="fa-brands fa-facebook-f"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-twitter"></i></a>
+                        <a href="#" class="social-icon"><i class="fa-brands fa-instagram"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="text-white mb-4 fw-bold">Quick Links</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                        <li><a href="index.html" class="footer-link">Home</a></li>
+                        <li><a href="shop.html" class="footer-link">Shop</a></li>
+                        <li><a href="categories.html" class="footer-link">Categories</a></li>
+                        <li><a href="about.html" class="footer-link">About Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-2 col-md-6">
+                    <h5 class="text-white mb-4 fw-bold">Support</h5>
+                    <ul class="list-unstyled d-flex flex-column gap-2 mb-0">
+                        <li><a href="login.html" class="footer-link">Login</a></li>
+                        <li><a href="register.html" class="footer-link">Register</a></li>
+                        <li><a href="faq.html" class="footer-link">FAQ</a></li>
+                        <li><a href="contact.html" class="footer-link">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-4 col-md-6">
+                    <h5 class="text-white mb-4 fw-bold">Newsletter</h5>
+                    <p class="text-secondary mb-3">Subscribe to get updates on daily fresh arrivals and special offers.
+                    </p>
+                    <div class="input-group">
+                        <input type="email" class="form-control form-control-custom text-dark bg-white border-0"
+                            placeholder="Your email address">
+                        <button class="btn-custom btn-primary-custom rounded-start-0 m-0"><i
+                                class="fa-regular fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+            <div class="text-center border-top border-secondary pt-4 text-secondary">
+                <p class="mb-0">&copy; 2026 Vegi Hub. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script src="js/app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const form = document.getElementById('contactForm');
+            const alertBox = document.getElementById('contactAlert');
+            if (form) {
+                form.addEventListener('submit', async (e) => {
+                    e.preventDefault();
+                    const fd = new FormData(form);
+                    const data = { name: fd.get('name'), email: fd.get('email'), subject: fd.get('subject'), message: fd.get('message') };
+
+                    const btn = form.querySelector('button[type="submit"]');
+                    btn.disabled = true;
+                    btn.innerHTML = '<i class="fa-solid fa-spinner fa-spin me-2"></i>Sending...';
+
+                    try {
+                        const res = await fetch('api/contact.php', {
+                            method: 'POST',
+                            headers: { 'Content-Type': 'application/json' },
+                            body: JSON.stringify(data)
+                        });
+                        const result = await res.json();
+
+                        if (result.success) {
+                            alertBox.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold bg-success bg-opacity-10 text-success';
+                            alertBox.innerHTML = '<i class="fa-solid fa-circle-check me-2"></i>' + result.message;
+                            form.reset();
+                        } else {
+                            alertBox.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold bg-danger bg-opacity-10 text-danger';
+                            alertBox.innerHTML = '<i class="fa-solid fa-circle-exclamation me-2"></i>' + result.message;
+                        }
+                        alertBox.classList.remove('d-none');
+                    } catch {
+                        alertBox.className = 'alert py-2 px-3 small rounded-3 mb-3 border-0 fw-semibold bg-danger bg-opacity-10 text-danger';
+                        alertBox.innerHTML = 'Something went wrong. Please try again.';
+                        alertBox.classList.remove('d-none');
+                    }
+                    btn.disabled = false;
+                    btn.innerHTML = 'Send Message <i class="fa-regular fa-paper-plane ms-2"></i>';
+                });
+            }
+        });
+    </script>
+</body>
+
+</html>
